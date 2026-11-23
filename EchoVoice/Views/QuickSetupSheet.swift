@@ -33,7 +33,8 @@ struct QuickSetupSheet: View {
                 .readableContentWidth()
             }
             .id(reviewing)
-            .scrollDismissesKeyboard(.interactively)
+            .interactiveDismissDisabled(form != QuickSetup.Form())
+            .scrollDismissesKeyboard(.immediately)
             .background(Palette.background)
             .navigationTitle(reviewing ? String(localized: "Review Phrases") : String(localized: "Quick Setup"))
             .navigationBarTitleDisplayMode(.inline)
@@ -43,6 +44,13 @@ struct QuickSetupSheet: View {
                         Button(String(localized: "Back")) { reviewing = false }
                     } else {
                         Button(String(localized: "Cancel")) { dismiss() }
+                    }
+                }
+                // Reachable while the keyboard covers the button at the bottom.
+                if !reviewing {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "Review")) { showReview() }
+                            .fontWeight(.bold)
                     }
                 }
             }
@@ -65,11 +73,13 @@ struct QuickSetupSheet: View {
             field(String(localized: "Interests and topics"), value: $form.topics, multiline: true)
             field(String(localized: "What helps you feel comfortable?"), value: $form.comfort, multiline: true)
 
-            actionButton(String(localized: "Review phrases")) {
-                phraseReview.prepare(for: form, language: language)
-                reviewing = true
-            }
+            actionButton(String(localized: "Review phrases"), action: showReview)
         }
+    }
+
+    private func showReview() {
+        phraseReview.prepare(for: form, language: language)
+        reviewing = true
     }
 
     private var review: some View {

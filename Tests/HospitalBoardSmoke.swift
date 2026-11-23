@@ -94,7 +94,7 @@ struct HospitalBoardSmoke {
 
         let board = ["My first card", "NO!", "Another card", "Yes", "No", "I need suction.", "Personal addition"]
         precondition(HospitalBoard.prioritized(board, for: "en", text: \.self) == [
-            "NO!", "Yes", "No", "I need suction.", "My first card", "Another card", "Personal addition"
+            "Yes", "NO!", "No", "I need suction.", "My first card", "Another card", "Personal addition"
         ])
         precondition(HospitalBoard.prioritized(["Yes", "Personal", " ¡Sí! "], for: "es", text: \.self) == [
             " ¡Sí! ", "Yes", "Personal"
