@@ -420,6 +420,45 @@ final class AppStore {
         }
     }
 
+    var hasMissingHospitalPhrases: Bool {
+        var existing = Set(phrases.map { BoardPhraseText.key($0.text) })
+        if case .phrase(let pending) = pendingDelete?.kind {
+            existing.insert(BoardPhraseText.key(pending.text))
+        }
+        return HospitalBoard.phrases(for: boardLanguage).contains { !existing.contains(BoardPhraseText.key($0.text)) }
+    }
+
+    /// Append a reviewed batch in one save. A pending deletion still occupies
+    /// its place and counts as a duplicate until the undo window closes.
+    @discardableResult
+    func addPhrases(_ candidates: [Phrase]) -> Bool {
+        guard let context = modelContext else { return false }
+        do {
+            let existing = try context.fetch(FetchDescriptor<Phrase>())
+            var texts = Set(existing.map { BoardPhraseText.key($0.text) })
+            var ids = Set(existing.map(\.id))
+            var nextIndex = (existing.map(\.orderIndex).max() ?? -1) + 1
+            var additions: [Phrase] = []
+            for phrase in candidates {
+                let key = BoardPhraseText.key(phrase.text)
+                guard phrase.modelContext == nil, !key.isEmpty,
+                      !ids.contains(phrase.id), texts.insert(key).inserted else { continue }
+                ids.insert(phrase.id)
+                phrase.orderIndex = nextIndex
+                nextIndex += 1
+                context.insert(phrase)
+                additions.append(phrase)
+            }
+            guard !additions.isEmpty else { return true }
+            try context.save()
+            phrases.append(contentsOf: additions)
+            return true
+        } catch {
+            context.rollback()
+            return false
+        }
+    }
+
     @discardableResult
     func addPhrase(_ phrase: Phrase) -> Bool {
         guard let context = modelContext else { return false }

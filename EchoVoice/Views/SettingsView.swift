@@ -29,6 +29,8 @@ struct SettingsView: View {
     @State private var showGazeCalibration = false
     @State private var showOnboardingSheet = false
     @State private var showPersonalInfoSheet = false
+    @State private var showQuickSetupSheet = false
+    @State private var showHospitalSaveError = false
     @State private var shortcutPhrase: Phrase?
     @State private var accessProfileName = ""
     @State private var showMoreSettings = false
@@ -44,6 +46,7 @@ struct SettingsView: View {
                 ScrollView {
                     VStack(spacing: 18) {
                         boardLockCard
+                        quickSetupCard
                         eyeGazeCard
                         speechControlsCard
                         appearanceCard
@@ -92,6 +95,14 @@ struct SettingsView: View {
             #endif
             .sheet(isPresented: $showAddPhraseSheet) {
                 AddPhraseSheet()
+            }
+            .sheet(isPresented: $showQuickSetupSheet) {
+                QuickSetupSheet(language: store.boardLanguage)
+            }
+            .alert(String(localized: "Couldn't Add Phrases"), isPresented: $showHospitalSaveError) {
+                Button(String(localized: "OK"), role: .cancel) {}
+            } message: {
+                Text(String(localized: "Your phrases couldn't be saved. Please try again."))
             }
             .sheet(isPresented: $showGazeTutorial) {
                 EyeGazeTutorialSheet()
@@ -437,6 +448,43 @@ struct SettingsView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.surface, in: .rect(cornerRadius: 22))
         .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Palette.controlAccent.opacity(0.12), lineWidth: 2))
+    }
+
+    private var quickSetupCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                showQuickSetupSheet = true
+            } label: {
+                Label(String(localized: "Quick Setup"), systemImage: "list.bullet.clipboard")
+                    .font(EchoFont.body(15, weight: .bold))
+                    .foregroundStyle(Palette.onControlAccent)
+                    .multilineTextAlignment(.center)
+                    .padding(10)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(Palette.controlAccent, in: .rect(cornerRadius: 14))
+            }
+            .buttonStyle(.plain)
+
+            if store.hasMissingHospitalPhrases {
+                Button {
+                    Haptics.tap()
+                    showHospitalSaveError = !store.addPhrases(Phrase.hospitalPhrases(for: store.boardLanguage))
+                } label: {
+                    Label(String(localized: "Add hospital phrases"), systemImage: "plus.circle.fill")
+                        .font(EchoFont.body(15, weight: .bold))
+                        .foregroundStyle(Palette.controlAccent)
+                        .multilineTextAlignment(.center)
+                        .padding(10)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(Palette.controlAccent.opacity(0.1), in: .rect(cornerRadius: 14))
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(String(localized: "Adds missing hospital phrases in the selected board language."))
+            }
+        }
+        .padding(18)
+        .background(Palette.surface, in: .rect(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Palette.forest.opacity(0.08), lineWidth: 2))
     }
 
     // MARK: Comfort

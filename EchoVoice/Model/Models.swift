@@ -77,28 +77,7 @@ final class Phrase: Identifiable {
         set { tintRaw = newValue.rawValue }
     }
 
-    enum Symbol: String, Codable, CaseIterable {
-        case yes, no, water, bathroom, pain, hungry, cold, blanket
-        case sitUp, love, tv, music, custom
-
-        var localizedName: String {
-            switch self {
-            case .yes: return String(localized: "yes")
-            case .no: return String(localized: "no")
-            case .water: return String(localized: "water")
-            case .bathroom: return String(localized: "bathroom")
-            case .pain: return String(localized: "pain")
-            case .hungry: return String(localized: "hungry")
-            case .cold: return String(localized: "cold")
-            case .blanket: return String(localized: "blanket")
-            case .sitUp: return String(localized: "sitUp")
-            case .love: return String(localized: "love")
-            case .tv: return String(localized: "tv")
-            case .music: return String(localized: "music")
-            case .custom: return String(localized: "custom")
-            }
-        }
-    }
+    typealias Symbol = PhraseSymbol
 
     enum TintKind: String, Codable, CaseIterable {
         case lime, plain, orange, sky, lavender, rose, forest
@@ -140,6 +119,13 @@ final class Phrase: Identifiable {
 }
 
 extension Phrase {
+    static func hospitalPhrases(for language: String) -> [Phrase] {
+        HospitalBoard.phrases(for: language).map { entry in
+            let tint = starter.first(where: { $0.symbol == entry.symbol })?.tint ?? .plain
+            return Phrase(text: entry.text, label: entry.label, symbol: entry.symbol, tint: tint)
+        }
+    }
+
     /// The starter board in Spanish, same order and symbols. Offered from
     /// Settings as an addition, never as a rewrite of phrases a caregiver may
     /// have edited or recorded.
@@ -160,6 +146,27 @@ extension Phrase {
 
     static func starters(for language: String) -> [(text: String, label: String, symbol: Symbol, tint: TintKind)] {
         language == "es" ? starterSpanish : starter
+    }
+}
+
+extension Phrase.Symbol {
+    var localizedName: String {
+        switch self {
+        case .yes: return String(localized: "yes")
+        case .no: return String(localized: "no")
+        case .water: return String(localized: "water")
+        case .bathroom: return String(localized: "bathroom")
+        case .pain: return String(localized: "pain")
+        case .hungry: return String(localized: "hungry")
+        case .cold: return String(localized: "cold")
+        case .blanket: return String(localized: "blanket")
+        case .sitUp: return String(localized: "sitUp")
+        case .love: return String(localized: "love")
+        case .tv: return String(localized: "tv")
+        case .music: return String(localized: "music")
+        case .custom: return String(localized: "custom")
+        default: return HospitalBoard.label(for: self, language: AppLanguage.code) ?? rawValue
+        }
     }
 }
 

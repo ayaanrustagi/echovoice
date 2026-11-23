@@ -214,6 +214,14 @@ struct PhraseGlyph: View {
                     VectorIconShape(rawPath: fill).fill(color)
                     VectorIconShape(rawPath: stroke).stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round))
                 }
+            default:
+                if let systemImage = symbol.systemImage {
+                    Image(systemName: systemImage)
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(color)
+                        .accessibilityHidden(true)
+                }
             }
         }
         .aspectRatio(1, contentMode: .fit)

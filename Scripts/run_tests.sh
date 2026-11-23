@@ -105,6 +105,12 @@ run_suite aac-vocabulary \
   "$TESTS/AACVocabularySmoke.swift" \
   "$MODEL/AACVocabulary.swift"
 
+run_suite hospital-board \
+  "$TESTS/HospitalBoardSmoke.swift" \
+  "$MODEL/HospitalBoard.swift" \
+  "$MODEL/PhraseSymbol.swift" \
+  "$MODEL/QuickSetup.swift"
+
 # Hands-free coordinate mapping: ARKit face/camera axes to screen directions,
 # for every interface orientation and every signal source.
 run_suite board-layout \

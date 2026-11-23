@@ -1,0 +1,61 @@
+import Foundation
+
+enum HospitalBoard {
+    struct Entry {
+        let label: String
+        let text: String
+        let symbol: PhraseSymbol
+    }
+
+    private struct Translation {
+        let label: String
+        let text: String
+
+        init(_ label: String, _ text: String) {
+            self.label = label
+            self.text = text
+        }
+    }
+
+    private static let entries: [(symbol: PhraseSymbol, en: Translation, es: Translation)] = [
+        (.yes, .init("Yes", "Yes"), .init("Sí", "Sí")),
+        (.no, .init("No", "No"), .init("No", "No")),
+        (.notSure, .init("Not sure", "I'm not sure."), .init("No sé", "No sé.")),
+        (.pain, .init("Pain", "I am in pain, please help"), .init("Dolor", "Tengo dolor, ayúdame por favor")),
+        (.painWorse, .init("Pain is worse", "The pain is getting worse."), .init("Más dolor", "El dolor está empeorando.")),
+        (.pointToPain, .init("Point to pain", "I'd like to point to where it hurts."), .init("Señalar dolor", "Quiero señalar dónde me duele.")),
+        (.breathing, .init("Trouble breathing", "I'm having trouble breathing."), .init("Me cuesta respirar", "Me cuesta respirar.")),
+        (.suction, .init("Suction", "I need suction."), .init("Aspiración", "Necesito aspiración de secreciones.")),
+        (.reposition, .init("Reposition me", "Please help me change positions."), .init("Cambiar de posición", "Por favor, ayúdeme a cambiar de posición.")),
+        (.callNurse, .init("Call my nurse", "Please call my nurse."), .init("Llamar a enfermería", "Por favor, llame a enfermería.")),
+        (.callFamily, .init("Call my family", "Please call my family."), .init("Llamar a mi familia", "Por favor, llame a mi familia.")),
+        (.water, .init("Water", "I'd like some water, please"), .init("Agua", "Quisiera un poco de agua, por favor")),
+        (.dryMouth, .init("Dry mouth", "My mouth is dry."), .init("Boca seca", "Tengo la boca seca.")),
+        (.bathroom, .init("Bathroom", "I need to use the bathroom"), .init("Baño", "Necesito ir al baño")),
+        (.hot, .init("Hot", "I'm feeling hot."), .init("Calor", "Tengo calor.")),
+        (.cold, .init("Cold", "I'm feeling cold"), .init("Frío", "Tengo frío")),
+        (.nausea, .init("Nausea", "I feel nauseated."), .init("Náuseas", "Tengo náuseas.")),
+        (.dizzy, .init("Dizzy", "I feel dizzy."), .init("Mareo", "Siento mareo.")),
+        (.scared, .init("Scared", "I'm scared."), .init("Miedo", "Tengo miedo.")),
+        (.rest, .init("Rest", "I need to rest."), .init("Descansar", "Necesito descansar.")),
+        (.whatIsHappening, .init("What's happening?", "What's happening?"), .init("¿Qué está pasando?", "¿Qué está pasando?")),
+        (.slowDown, .init("Slow down", "Please speak more slowly."), .init("Más despacio", "Por favor, hable más despacio.")),
+        (.dontUnderstand, .init("I don't understand", "I don't understand."), .init("No entiendo", "No entiendo.")),
+        (.sayAgain, .init("Say it again", "Could you say that again, please?"), .init("Repita, por favor", "¿Podría repetirlo, por favor?")),
+        (.thanks, .init("Thank you", "Thank you."), .init("Gracias", "Gracias.")),
+        (.love, .init("I love you", "I love you"), .init("Te quiero", "Te quiero")),
+        (.cantSpeak, .init("Can't speak", "I can't speak, but I understand you."), .init("No puedo hablar", "No puedo hablar, pero le entiendo."))
+    ]
+
+    static func phrases(for language: String) -> [Entry] {
+        entries.map { entry in
+            let translation = language == "es" ? entry.es : entry.en
+            return Entry(label: translation.label, text: translation.text, symbol: entry.symbol)
+        }
+    }
+
+    static func label(for symbol: PhraseSymbol, language: String) -> String? {
+        guard let entry = entries.first(where: { $0.symbol == symbol }) else { return nil }
+        return language == "es" ? entry.es.label : entry.en.label
+    }
+}
