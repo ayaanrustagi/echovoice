@@ -105,6 +105,12 @@ run_suite aac-vocabulary \
   "$TESTS/AACVocabularySmoke.swift" \
   "$MODEL/AACVocabulary.swift"
 
+# Build icons use only vocabulary keys and cover every category.
+run_suite word-symbols \
+  "$TESTS/WordSymbolSmoke.swift" \
+  "$MODEL/AACVocabulary.swift" \
+  "$MODEL/WordSymbol.swift"
+
 # Hands-free coordinate mapping: ARKit face/camera axes to screen directions,
 # for every interface orientation and every signal source.
 run_suite board-layout \

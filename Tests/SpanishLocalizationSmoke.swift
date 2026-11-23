@@ -12,6 +12,12 @@ struct SpanishLocalizationSmoke {
         precondition(String(localized: "Call %@", defaultValue: "Call \(String("Ana"))") == (spanish ? "Llamar a Ana" : "Call Ana"))
         precondition(AACVocabulary.coreWords.contains(spanish ? "yo" : "I"))
         precondition(AACVocabulary.coreWords.contains(spanish ? "sí" : "yes"))
+        let vocabulary = Set(AACVocabulary.categories.flatMap(\.words))
+        precondition(vocabulary.isSuperset(of: WordSymbol.words.keys))
+        precondition(WordSymbol.words[spanish ? "sí" : "yes"] == "checkmark.circle")
+        precondition(WordSymbol.words[spanish ? "más" : "more"] == "plus.circle")
+        precondition(WordSymbol.words["no"] == "xmark.circle")
+        precondition(WordSymbol.words[spanish ? "pero" : "but"] == nil)
         let food = AACVocabulary.categories.first { $0.id == "food-drinks" }!
         precondition(food.words.contains(spanish ? "tengo sed" : "thirsty"))
         let social = AACVocabulary.categories.first { $0.id == "social-repair" }!
@@ -31,6 +37,8 @@ struct SpanishLocalizationSmoke {
         precondition(String(format: rate, "60", "90") == (spanish
             ? "La velocidad es de 60 palabras/min (tu ritmo habitual: 90 palabras/min)"
             : "Speaking rate is 60 words/min (usual pace: 90 words/min)"))
+        let core = Set(AACVocabulary.coreWords)
         print("\(spanish ? "Spanish" : "English") bundled localization smoke tests passed")
+        print("Build symbols: \(WordSymbol.words.count)/\(vocabulary.count) unique vocabulary labels, \(core.intersection(WordSymbol.words.keys).count)/\(core.count) core labels")
     }
 }
