@@ -1453,11 +1453,12 @@ struct SpeakBoardView: View {
             selectedCategoryID = category.id
             browsingCategories = false
         } label: {
-            Text(category.title)
+            buildTileLabel(category.title, symbol: WordSymbol.categories[category.id], stacked: true)
                 .font(EchoFont.body(dynamicTypeSize.isAccessibilitySize ? 16 : 15, weight: .bold))
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.72)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.72)
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(selected ? Palette.onControlAccent : Palette.controlAccent)
                 .frame(
                     maxWidth: .infinity,
@@ -1471,6 +1472,7 @@ struct SpeakBoardView: View {
             selectedCategoryID = category.id
             browsingCategories = false
         }
+        .accessibilityLabel(category.title)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
 
@@ -1478,7 +1480,7 @@ struct SpeakBoardView: View {
         Button {
             useCoreWord(word)
         } label: {
-            Text(word)
+            buildTileLabel(word, symbol: WordSymbol.words[word])
                 .font(EchoFont.body(isWide && store.boardDensity == "compact" ? 15 : (isWide ? 19 : 16), weight: .bold))
                 .foregroundStyle(Palette.controlAccent)
                 .multilineTextAlignment(.center)
@@ -1500,6 +1502,34 @@ struct SpeakBoardView: View {
                 ? String(localized: "Speak %@", defaultValue: "Speak \(String(describing: word))")
                 : String(localized: "Add %@ to sentence", defaultValue: "Add \(String(describing: word)) to sentence")
         )
+    }
+
+    @ViewBuilder
+    private func buildTileLabel(_ title: String, symbol: String?, stacked: Bool = false) -> some View {
+        if store.showSymbols, let symbol {
+            let icon = Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .accessibilityHidden(true)
+
+            if stacked && !dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: 2) {
+                    icon
+                    Text(title)
+                }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) {
+                        icon
+                        Text(title)
+                            .fixedSize()
+                    }
+                    // Give the full width back to the text when the icon won't fit.
+                    Text(title)
+                }
+            }
+        } else {
+            Text(title)
+        }
     }
 
     private func useCoreWord(_ word: String) {
