@@ -6,10 +6,10 @@ struct HospitalBoardSmoke {
         let english = HospitalBoard.phrases(for: "en")
         let spanish = HospitalBoard.phrases(for: "es")
         let symbols: [PhraseSymbol] = [
-            .yes, .no, .notSure, .pain, .painWorse, .pointToPain, .breathing, .suction,
-            .reposition, .callNurse, .callFamily, .water, .dryMouth, .bathroom, .hot,
+            .yes, .no, .breathing, .suction, .pain, .callNurse, .cantSpeak, .reposition,
+            .notSure, .painWorse, .pointToPain, .callFamily, .water, .dryMouth, .bathroom, .hot,
             .cold, .nausea, .dizzy, .scared, .rest, .whatIsHappening, .slowDown,
-            .dontUnderstand, .sayAgain, .thanks, .love, .cantSpeak
+            .dontUnderstand, .sayAgain, .thanks, .love
         ]
         precondition(english.map(\.symbol) == symbols)
         precondition(spanish.map(\.symbol) == symbols)
@@ -19,8 +19,8 @@ struct HospitalBoardSmoke {
             precondition(pack.allSatisfy { !$0.label.isEmpty && !$0.text.isEmpty })
         }
         precondition(english[0].text == "Yes" && spanish[0].text == "Sí")
-        precondition(english.last?.text == "I can't speak, but I understand you.")
-        precondition(spanish.last?.text == "No puedo hablar, pero le entiendo.")
+        precondition(english[6].text == "I can't speak, but I understand you.")
+        precondition(spanish[6].text == "No puedo hablar, pero le entiendo.")
         let systemImages = symbols.compactMap(\.systemImage)
         precondition(systemImages.count == 20 && Set(systemImages).count == systemImages.count)
         for raw in ["yes", "no", "water", "bathroom", "pain", "hungry", "cold", "blanket",
