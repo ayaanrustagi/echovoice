@@ -13,6 +13,7 @@ final class AppStore {
     var phrases: [Phrase] = []
     var checkins: [CheckIn] = []
     var persistenceError: String?
+    private var takeFileNames: [UUID: [PhraseMood: String]] = [:]
 
     /// The current composition belongs to the communicator, not to a single
     /// board mode. Keeping it here means an interruption or a tab change never
@@ -216,9 +217,14 @@ final class AppStore {
 
     func attachModelContext(_ context: ModelContext) {
         self.modelContext = context
-        // A recording still waiting out its undo window when the app was quit.
-        AudioFileManager.purgePendingDeletes()
         fetchData()
+        // A file may have been set aside just before the app stopped, while
+        // its database row was still intact.
+        if pendingDelete == nil, persistenceError == nil,
+           let recordings = try? context.fetch(FetchDescriptor<Recording>()) {
+            let referencedFiles = Set(phrases.compactMap(\.audioFileName) + recordings.map(\.audioFileName))
+            AudioFileManager.purgePendingDeletes(preserving: referencedFiles)
+        }
     }
 
     func fetchData() {
@@ -261,6 +267,10 @@ final class AppStore {
             }
         }
         #endif
+
+        if let takes = try? readTakeRecordings(in: context) {
+            takeFileNames = takes.mapValues { $0.mapValues(\.audioFileName) }
+        }
 
         // Fetch checkins
         let checkinDescriptor = FetchDescriptor<CheckIn>(sortBy: [SortDescriptor(\CheckIn.date, order: .forward)])
@@ -486,13 +496,15 @@ final class AppStore {
 
     private func erasePhrase(_ phrase: Phrase) {
         guard let context = modelContext else { return }
-        let recordingToDelete = phrase.audioFileName
-        context.delete(phrase)
         do {
+            let phraseID = phrase.id
+            let descriptor = FetchDescriptor<Recording>(predicate: #Predicate { $0.phraseId == phraseID })
+            let recordings = try context.fetch(descriptor)
+            let fileNames = recordings.map(\.audioFileName) + [phrase.audioFileName].compactMap { $0 }
+            recordings.forEach { context.delete($0) }
+            context.delete(phrase)
             try context.save()
-            if let recordingToDelete {
-                AudioFileManager.deleteRecording(fileName: recordingToDelete)
-            }
+            fileNames.forEach(AudioFileManager.deleteRecording)
             fetchData()
         } catch {
             context.rollback()
@@ -551,6 +563,96 @@ final class AppStore {
         fetchData()
     }
 
+    // MARK: Mood Takes
+
+    func takeFileName(for phrase: Phrase, mood: PhraseMood) -> String? {
+        takeFileNames[phrase.id]?[mood]
+    }
+
+    func exportBank() -> URL? {
+        guard let context = modelContext, let takes = try? readTakeRecordings(in: context) else { return nil }
+        return AudioFileManager.createExportPackage(
+            phrases: phrases,
+            takeFileNames: takes.mapValues { $0.mapValues(\.audioFileName) }
+        )
+    }
+
+    private func readTakeRecordings(in context: ModelContext) throws -> [UUID: [PhraseMood: Recording]] {
+        let descriptor = FetchDescriptor<Recording>(sortBy: [SortDescriptor(\Recording.createdAt)])
+        var recordings: [UUID: [PhraseMood: Recording]] = [:]
+        for recording in try context.fetch(descriptor) {
+            guard let mood = PhraseMood(rawValue: recording.moodRaw) else { continue }
+            recordings[recording.phraseId, default: [:]][mood] = recording
+        }
+        return recordings
+    }
+
+    private func insertTake(for phrase: Phrase, mood: PhraseMood, fileName: String, in context: ModelContext) -> Recording {
+        let recording = Recording(phraseId: phrase.id, audioFileName: fileName)
+        recording.moodRaw = mood.rawValue
+        context.insert(recording)
+        return recording
+    }
+
+    func saveTake(for phrase: Phrase, mood: PhraseMood, audioData: Data) -> Bool {
+        guard let context = modelContext, !audioData.isEmpty,
+              phrases.contains(where: { $0.id == phrase.id }) else { return false }
+        let fileName = "phrase_\(phrase.id.uuidString)_\(UUID().uuidString).m4a"
+        do {
+            let previous = try readTakeRecordings(in: context)[phrase.id]?[mood]
+            let previousFileName = previous?.audioFileName
+            _ = try AudioFileManager.saveRecordingData(audioData, fileName: fileName)
+            if let previous { context.delete(previous) }
+            _ = insertTake(for: phrase, mood: mood, fileName: fileName, in: context)
+            try context.save()
+            if let previousFileName { AudioFileManager.deleteRecording(fileName: previousFileName) }
+            fetchData()
+            finishSupersededTakeDelete()
+            return true
+        } catch {
+            context.rollback()
+            AudioFileManager.deleteRecording(fileName: fileName)
+            fetchData()
+            return false
+        }
+    }
+
+    func deleteTake(for phrase: Phrase, mood: PhraseMood) -> Bool {
+        guard let context = modelContext,
+              phrases.contains(where: { $0.id == phrase.id }) else { return false }
+        commitPendingDelete()
+        guard let recordings = try? readTakeRecordings(in: context),
+              let recording = recordings[phrase.id]?[mood] else { return false }
+        let fileName = recording.audioFileName
+        let onDisk = AudioFileManager.exists(fileName: fileName)
+        guard !onDisk || AudioFileManager.setAsidePendingDelete(fileName: fileName) else { return false }
+        context.delete(recording)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            if onDisk { _ = AudioFileManager.restorePendingDelete(fileName: fileName) }
+            fetchData()
+            return false
+        }
+        if onDisk {
+            let title = mood.title
+            pendingDelete = PendingDelete(
+                message: String(localized: "Deleted take: %@", defaultValue: AppLanguage.isSpanish ? "Toma eliminada: \(title)" : "Deleted take: \(title)"),
+                kind: .take(phrase, mood: mood, fileName: fileName)
+            )
+            scheduleCommit()
+        }
+        fetchData()
+        return true
+    }
+
+    private func finishSupersededTakeDelete() {
+        if case .take(let phrase, let mood, _) = pendingDelete?.kind, takeFileName(for: phrase, mood: mood) != nil {
+            commitPendingDelete()
+        }
+    }
+
     // MARK: Undoable Deletes
 
     /// The most recent delete, held for `undoWindow` so a slip of the hand can be
@@ -559,6 +661,7 @@ final class AppStore {
         enum Kind {
             case phrase(Phrase)
             case recording(Phrase, fileName: String)
+            case take(Phrase, mood: PhraseMood, fileName: String)
         }
         let id = UUID()
         let message: String
@@ -593,7 +696,7 @@ final class AppStore {
         switch pending.kind {
         case .phrase(let phrase):
             erasePhrase(phrase)
-        case .recording(_, let fileName):
+        case .recording(_, let fileName), .take(_, _, let fileName):
             AudioFileManager.erasePendingDelete(fileName: fileName)
         }
     }
@@ -612,6 +715,32 @@ final class AppStore {
                 phrase.audioFileName = fileName
                 try? modelContext?.save()
             }
+        case .take(let phrase, let mood, let fileName):
+            guard let context = modelContext,
+                  let recordings = try? readTakeRecordings(in: context) else {
+                pendingDelete = pending
+                scheduleCommit()
+                return
+            }
+            guard recordings[phrase.id]?[mood] == nil else {
+                AudioFileManager.erasePendingDelete(fileName: fileName)
+                break
+            }
+            guard AudioFileManager.restorePendingDelete(fileName: fileName) else {
+                pendingDelete = pending
+                scheduleCommit()
+                return
+            }
+            _ = insertTake(for: phrase, mood: mood, fileName: fileName, in: context)
+            do {
+                try context.save()
+            } catch {
+                context.rollback()
+                if AudioFileManager.setAsidePendingDelete(fileName: fileName) {
+                    pendingDelete = pending
+                    scheduleCommit()
+                }
+            }
         }
         fetchData()
     }
@@ -627,6 +756,7 @@ final class AppStore {
         guard let context = modelContext else { return .init(recordingsImported: 0, phrasesCreated: 0) }
 
         let package = try AudioFileManager.readExportPackage(at: url)
+        var takesByPhrase = try readTakeRecordings(in: context)
         var metadataByID: [UUID: AudioFileManager.ExportedPhrase] = [:]
         for metadata in package.phrases {
             guard let id = UUID(uuidString: metadata.id) else { continue }
@@ -642,7 +772,7 @@ final class AppStore {
         // only recreated phrases that had a recording, which silently dropped
         // carefully prepared unrecorded vocabulary.
         for meta in package.phrases {
-            guard let id = UUID(uuidString: meta.id), existingByID[id] == nil else { continue }
+            guard let id = UUID(uuidString: meta.id), id != pendingPhraseID, existingByID[id] == nil else { continue }
             let created = Phrase(
                 id: id,
                 label: meta.label,
@@ -661,31 +791,9 @@ final class AppStore {
             // Skip malformed payloads rather than aborting the whole import — a
             // partially recoverable bank is far better than none.
             guard let messageID = UUID(uuidString: message.id),
+                  let target = existingByID[messageID],
                   let storedFileName = AudioFileManager.storeImportedAudio(message)
             else { continue }
-
-            let target: Phrase
-            if let existing = existingByID[messageID] {
-                target = existing
-            } else if let meta = metadataByID[messageID] {
-                let created = Phrase(
-                    id: messageID,
-                    label: meta.label,
-                    text: meta.text,
-                    symbolRaw: meta.symbol,
-                    tintRaw: meta.tint,
-                    orderIndex: phrases.count + summary.phrasesCreated,
-                    shortcut: meta.shortcut ?? ""
-                )
-                context.insert(created)
-                existingByID[messageID] = created
-                summary.phrasesCreated += 1
-                target = created
-            } else {
-                // Audio with no matching phrase and no metadata — nothing to attach it to.
-                AudioFileManager.deleteRecording(fileName: storedFileName)
-                continue
-            }
 
             if let previousFileName = target.audioFileName, previousFileName != storedFileName {
                 replacedFileNames.append(previousFileName)
@@ -699,6 +807,19 @@ final class AppStore {
             summary.recordingsImported += 1
         }
 
+        for take in package.takes ?? [] {
+            guard let id = UUID(uuidString: take.id), let target = existingByID[id],
+                  let mood = PhraseMood(rawValue: take.moodRaw),
+                  let fileName = AudioFileManager.storeImportedAudio(take.message) else { continue }
+            if let previous = takesByPhrase[id]?[mood] {
+                replacedFileNames.append(previous.audioFileName)
+                context.delete(previous)
+            }
+            takesByPhrase[id, default: [:]][mood] = insertTake(for: target, mood: mood, fileName: fileName, in: context)
+            importedFileNames.append(fileName)
+            summary.recordingsImported += 1
+        }
+
         do {
             try context.save()
         } catch {
@@ -709,6 +830,7 @@ final class AppStore {
         }
         replacedFileNames.forEach(AudioFileManager.deleteRecording)
         fetchData()
+        finishSupersededTakeDelete()
         return summary
     }
 

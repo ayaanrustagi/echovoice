@@ -10,6 +10,7 @@ struct Phrase {
     var shortcut: String = ""
 }
 
+#if !ECHOVOICE_TAKES_TESTING
 @main
 enum MessageBankSmoke {
     static func main() throws {
@@ -68,3 +69,4 @@ enum MessageBankSmoke {
         print("Message-bank export/import smoke tests passed")
     }
 }
+#endif

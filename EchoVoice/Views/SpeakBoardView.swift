@@ -1097,9 +1097,13 @@ struct SpeakBoardView: View {
         .buttonStyle(Pressable())
         .holdToSpeak(enabled: store.holdToSpeak) { speakFromTouch(phrase) }
         .gazeSelectable(id: "smart-\(phrase.id)") { speakAndLearn(phrase) }
+        .contextMenu {
+            if !store.holdToSpeak { takeActions(for: phrase) }
+        }
         .accessibilityLabel(String(localized: "Suggested: %@", defaultValue: "Suggested: \(String(describing: phrase.text))"))
         .accessibilityAction(.default) { Haptics.tap(); speakAndLearn(phrase) }
         .accessibilityHint(String(localized: "Speaks this phrase aloud"))
+        .accessibilityActions { takeActions(for: phrase) }
     }
 
     private func refreshSmartSuggestions() {
@@ -1135,6 +1139,21 @@ struct SpeakBoardView: View {
         store.recordPhraseUse(phrase)
         store.rememberSpokenMessage(phrase.text)
         speaker.speak(phrase, rate: store.speechRate, volume: store.speechVolume)
+    }
+
+    private func takeActions(for phrase: Phrase) -> some View {
+        ForEach(PhraseMood.allCases.filter { store.takeFileName(for: phrase, mood: $0) != nil }) { mood in
+            Button(mood.playTitle) {
+                guard activeAlert == nil, let fileName = store.takeFileName(for: phrase, mood: mood) else { return }
+                Haptics.tap()
+                if speaker.playTake(of: phrase, fileName: fileName, volume: store.speechVolume) {
+                    store.recordPhraseUse(phrase)
+                    store.rememberSpokenMessage(phrase.text)
+                } else {
+                    AccessibilityNotification.Announcement(String(localized: "Couldn't play recording.")).post()
+                }
+            }
+        }
     }
 
     private var coreBoard: some View {
@@ -1786,6 +1805,7 @@ struct SpeakBoardView: View {
         .contextMenu {
             // Hold-to-speak uses the same press, so the menu steps aside; phrases
             // can still be removed from Settings.
+            if !store.holdToSpeak { takeActions(for: phrase) }
             if !store.lockedToBoard && !store.holdToSpeak {
                 if store.phrases.first?.id != phrase.id {
                     Button {
@@ -1812,6 +1832,7 @@ struct SpeakBoardView: View {
         .accessibilityAction(named: String(localized: "Remove phrase")) {
             if !store.lockedToBoard { store.deletePhrase(phrase) }
         }
+        .accessibilityActions { takeActions(for: phrase) }
     }
 
     private func phraseGradient(for phrase: Phrase) -> LinearGradient {

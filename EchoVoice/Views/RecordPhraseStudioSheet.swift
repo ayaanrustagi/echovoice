@@ -10,8 +10,11 @@ struct RecordPhraseStudioSheet: View {
 
     let phrase: Phrase
 
+    @State private var mood: PhraseMood?
+    @State private var moodToDelete: PhraseMood?
+    @State private var recordingRequest: Task<Void, Never>?
     @State private var isRecording = false
-    @State private var isPlayingPreview = false
+    @State private var previewURL: URL?
     @State private var recordedURL: URL?
     @State private var recordingTime: Double = 0.0
     @State private var audioLevel: CGFloat = 0.2
@@ -43,6 +46,8 @@ struct RecordPhraseStudioSheet: View {
                         .foregroundStyle(Palette.muted)
                 }
                 .padding(.top, 10)
+
+                recordingOptions
 
                 // Instructions & Teleprompter Card
                 VStack(spacing: 14) {
@@ -120,7 +125,10 @@ struct RecordPhraseStudioSheet: View {
                         HStack(spacing: 14) {
                             // Record Button
                             Button {
-                                Task { await startRecording() }
+                                recordingRequest = Task {
+                                    await startRecording()
+                                    recordingRequest = nil
+                                }
                             } label: {
                                 HStack(spacing: 10) {
                                     Image(systemName: "mic.circle.fill")
@@ -132,18 +140,20 @@ struct RecordPhraseStudioSheet: View {
                                 .frame(maxWidth: .infinity, minHeight: 56)
                                 .background(Palette.forest, in: .rect(cornerRadius: 18))
                             }
+                            .disabled(recordingRequest != nil)
 
                             // Play Preview Button
                             if recordedURL != nil {
                                 Button {
-                                    playPreview()
+                                    if let recordedURL { playPreview(at: recordedURL) }
                                 } label: {
-                                    Image(systemName: isPlayingPreview ? "stop.fill" : "play.fill")
+                                    Image(systemName: previewURL == recordedURL ? "stop.fill" : "play.fill")
                                         .font(.system(size: 20, weight: .bold))
                                         .foregroundStyle(Palette.forest)
                                         .frame(width: 56, height: 56)
                                         .background(Palette.lime, in: .rect(cornerRadius: 18))
                                 }
+                                .accessibilityLabel(previewURL == recordedURL ? String(localized: "Stop recording") : String(localized: "Play recording"))
                             }
                         }
                     }
@@ -157,6 +167,14 @@ struct RecordPhraseStudioSheet: View {
                                 .foregroundStyle(Palette.forest)
                                 .frame(maxWidth: .infinity, minHeight: 54)
                                 .background(Palette.lime, in: .rect(cornerRadius: 18))
+                        }
+                        if mood != nil {
+                            Button(String(localized: "Discard Take", defaultValue: AppLanguage.isSpanish ? "Descartar toma" : "Discard Take")) {
+                                cleanUpDraft()
+                                errorMessage = nil
+                            }
+                            .font(EchoFont.body(15, weight: .semibold))
+                            .frame(minHeight: 44)
                         }
                     }
 
@@ -174,6 +192,7 @@ struct RecordPhraseStudioSheet: View {
                 .frame(maxWidth: .infinity)
             }
             .background(Palette.cream)
+            .safeAreaInset(edge: .top, spacing: 0) { UndoBar() }
             .navigationTitle(String(localized: "Record Phrase"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -184,15 +203,86 @@ struct RecordPhraseStudioSheet: View {
                     .foregroundStyle(Palette.forest)
                 }
             }
-            .onDisappear { cleanUpDraft() }
+            .confirmationDialog(
+                String(localized: "Delete this recording?"),
+                isPresented: Binding(get: { moodToDelete != nil }, set: { if !$0 { moodToDelete = nil } }),
+                titleVisibility: .visible,
+                presenting: moodToDelete
+            ) { selectedMood in
+                Button(String(localized: "Delete Recording"), role: .destructive) {
+                    stopPreview()
+                    if !store.deleteTake(for: phrase, mood: selectedMood) {
+                        errorMessage = String(localized: "Couldn't delete the take.", defaultValue: AppLanguage.isSpanish ? "No se pudo eliminar la toma." : "Couldn't delete the take.")
+                    }
+                    moodToDelete = nil
+                }
+                Button(String(localized: "Keep It"), role: .cancel) { moodToDelete = nil }
+            } message: { selectedMood in
+                Text(selectedMood.title)
+            }
+            .onDisappear {
+                recordingRequest?.cancel()
+                cleanUpDraft()
+            }
         }
+    }
+
+    private var recordingOptions: some View {
+        let defaultTitle = String(localized: "Default Recording", defaultValue: AppLanguage.isSpanish ? "Grabación predeterminada" : "Default Recording")
+        let title = mood?.title ?? defaultTitle
+
+        return VStack(spacing: 6) {
+            Menu {
+                Button(defaultTitle) { selectMood(nil) }
+                ForEach(PhraseMood.allCases) { option in
+                    Button(option.title) { selectMood(option) }
+                }
+            } label: {
+                Label(title, systemImage: "chevron.up.chevron.down")
+                    .font(EchoFont.body(16, weight: .bold))
+                    .foregroundStyle(Palette.controlAccent)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityLabel(String(localized: "Recording Take", defaultValue: AppLanguage.isSpanish ? "Toma de grabación" : "Recording Take"))
+            .accessibilityValue(title)
+            .disabled(recordingRequest != nil || isRecording || recordedURL != nil)
+
+            if let mood, recordingRequest == nil, !isRecording, recordedURL == nil,
+               let fileName = store.takeFileName(for: phrase, mood: mood) {
+                let url = AudioFileManager.getURL(for: fileName)
+                Button {
+                    playPreview(at: url)
+                } label: {
+                    Label(previewURL == url ? String(localized: "Stop recording") : mood.playTitle,
+                          systemImage: previewURL == url ? "stop.fill" : "play.fill")
+                        .frame(minHeight: 44)
+                }
+                Button(role: .destructive) {
+                    moodToDelete = mood
+                } label: {
+                    Label(String(localized: "Delete recording"), systemImage: "trash")
+                        .foregroundStyle(Palette.red)
+                        .frame(minHeight: 44)
+                }
+            }
+        }
+        .font(EchoFont.body(15, weight: .semibold))
+        .padding(.horizontal, 20)
+    }
+
+    private func selectMood(_ selection: PhraseMood?) {
+        stopPreview()
+        errorMessage = nil
+        mood = selection
     }
 
     // MARK: Audio Recording Logic
 
     private func startRecording() async {
         #if os(iOS)
-        guard await AVAudioApplication.requestRecordPermission() else {
+        let granted = await AVAudioApplication.requestRecordPermission()
+        guard !Task.isCancelled else { return }
+        guard granted else {
             errorMessage = String(localized: "Microphone access is needed to bank this phrase.")
             return
         }
@@ -325,40 +415,46 @@ struct RecordPhraseStudioSheet: View {
         return parts.joined(separator: " · ")
     }
 
-    private func playPreview() {
-        guard let url = recordedURL else { return }
-
-        if isPlayingPreview {
-            audioPlayer?.stop()
-            isPlayingPreview = false
-            return
-        }
+    private func playPreview(at url: URL) {
+        let wasPlaying = previewURL == url
+        stopPreview()
+        guard !wasPlaying else { return }
 
         do {
-            audioPlayer = try AVAudioPlayer(contentsOf: url)
-            audioPlayer?.play()
-            isPlayingPreview = true
+            let player = try AVAudioPlayer(contentsOf: url)
+            guard player.play() else { throw CocoaError(.fileReadUnknown) }
+            audioPlayer = player
+            previewURL = url
 
-            let duration = audioPlayer?.duration ?? 1.0
-            DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
-                self.isPlayingPreview = false
+            DispatchQueue.main.asyncAfter(deadline: .now() + player.duration) {
+                if self.audioPlayer === player { self.stopPreview() }
             }
         } catch {
-            isPlayingPreview = false
             errorMessage = String(localized: "Couldn't play that recording. Please record it again.")
         }
     }
 
+    private func stopPreview() {
+        audioPlayer?.stop()
+        audioPlayer = nil
+        previewURL = nil
+    }
+
     private func saveRecordingToPhrase() {
-        guard let url = recordedURL,
-              let data = try? Data(contentsOf: url),
-              store.saveBankedRecording(for: phrase, audioData: data)
-        else {
-            errorMessage = String(localized: "Couldn't save that recording. Your previous recording is unchanged.")
-            return
+        if let url = recordedURL, let data = try? Data(contentsOf: url) {
+            let saved = if let mood {
+                store.saveTake(for: phrase, mood: mood, audioData: data)
+            } else {
+                store.saveBankedRecording(for: phrase, audioData: data)
+            }
+            if saved {
+                cleanUpDraft()
+                errorMessage = nil
+                if mood == nil { dismiss() }
+                return
+            }
         }
-        cleanUpDraft()
-        dismiss()
+        errorMessage = String(localized: "Couldn't save that recording. Your previous recording is unchanged.")
     }
 
     private func cleanUpDraft() {
@@ -366,10 +462,8 @@ struct RecordPhraseStudioSheet: View {
         timer = nil
         audioRecorder?.stop()
         audioRecorder = nil
-        audioPlayer?.stop()
-        audioPlayer = nil
+        stopPreview()
         isRecording = false
-        isPlayingPreview = false
         if let recordedURL {
             try? FileManager.default.removeItem(at: recordedURL)
             self.recordedURL = nil
