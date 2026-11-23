@@ -47,15 +47,44 @@ enum HospitalBoard {
         (.cantSpeak, .init("Can't speak", "I can't speak, but I understand you."), .init("No puedo hablar", "No puedo hablar, pero le entiendo."))
     ]
 
+    private static let english = localizedEntries(for: "en")
+    private static let spanish = localizedEntries(for: "es")
+
     static func phrases(for language: String) -> [Entry] {
-        entries.map { entry in
+        language == "es" ? spanish : english
+    }
+
+    private static func localizedEntries(for language: String) -> [Entry] {
+        let bundle = BoardPhraseText.bundle(for: language)
+        return entries.map { entry in
             let translation = language == "es" ? entry.es : entry.en
-            return Entry(label: translation.label, text: translation.text, symbol: entry.symbol)
+            // These two pack strings have different wording from the Build vocabulary
+            // and suggested replies that share their English text.
+            let labelKey = entry.symbol == .dontUnderstand ? "hospital.dontUnderstand.label" : entry.en.label
+            let textKey = entry.symbol == .notSure ? "hospital.notSure.text" : entry.en.text
+            return Entry(
+                label: bundle?.localizedString(forKey: labelKey, value: translation.label, table: nil) ?? translation.label,
+                text: bundle?.localizedString(forKey: textKey, value: translation.text, table: nil) ?? translation.text,
+                symbol: entry.symbol
+            )
         }
     }
 
     static func label(for symbol: PhraseSymbol, language: String) -> String? {
-        guard let entry = entries.first(where: { $0.symbol == symbol }) else { return nil }
-        return language == "es" ? entry.es.label : entry.en.label
+        phrases(for: language).first(where: { $0.symbol == symbol })?.label
+    }
+
+    static func prioritized<Card>(_ board: [Card], for language: String, text: KeyPath<Card, String>) -> [Card] {
+        let hospitalKeys = Set(phrases(for: language).map { BoardPhraseText.key($0.text) })
+        var hospital: [Card] = []
+        var other: [Card] = []
+        for card in board {
+            if hospitalKeys.contains(BoardPhraseText.key(card[keyPath: text])) {
+                hospital.append(card)
+            } else {
+                other.append(card)
+            }
+        }
+        return hospital + other
     }
 }

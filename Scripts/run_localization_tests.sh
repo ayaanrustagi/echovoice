@@ -20,6 +20,10 @@ xcrun swiftc -O -sdk "$(xcrun --sdk macosx --show-sdk-path)" -module-cache-path 
   "$ROOT/Tests/SpanishLocalizationSmoke.swift" \
   "$ROOT/EchoVoice/Model/AppLanguage.swift" \
   "$ROOT/EchoVoice/Model/AACVocabulary.swift" \
+  "$ROOT/EchoVoice/Model/HospitalBoard.swift" \
+  "$ROOT/EchoVoice/Model/PhraseMood.swift" \
+  "$ROOT/EchoVoice/Model/PhraseSymbol.swift" \
+  "$ROOT/EchoVoice/Model/QuickSetup.swift" \
   "$ROOT/EchoVoice/Model/WordSymbol.swift" \
   "$ROOT/EchoVoice/Model/PartnerReplySuggester.swift" \
   -o "$APP/MacOS/LocalizationSmoke"

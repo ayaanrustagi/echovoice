@@ -10,6 +10,28 @@ struct SpanishLocalizationSmoke {
         precondition(String(localized: "Speak") == (spanish ? "Hablar" : "Speak"))
         precondition(String(localized: "EchoVoice") == "EchoVoice")
         precondition(String(localized: "Call %@", defaultValue: "Call \(String("Ana"))") == (spanish ? "Llamar a Ana" : "Call Ana"))
+        precondition(PhraseMood.allCases.map(\.title) == (spanish
+            ? ["Alegre", "Con molestia", "Con calma", "Urgente"]
+            : ["Happy", "Annoyed", "Calm", "Urgent"]))
+        precondition(PhraseMood.happy.playTitle == (spanish ? "Reproducir toma: Alegre" : "Play take: Happy"))
+        let moodTitle = PhraseMood.urgent.title
+        precondition(String(localized: "Deleted take: \(moodTitle)") == (spanish
+            ? "Toma eliminada: Urgente" : "Deleted take: Urgent"))
+        precondition(String(localized: "Put hospital phrases first") == (spanish
+            ? "Poner primero las frases para el hospital" : "Put hospital phrases first"))
+        precondition(String(localized: "Student-made starter phrases. Not reviewed by a clinician yet. Keep using the nurse call button.") == (spanish
+            ? "Frases iniciales creadas por estudiantes. Aún no las ha revisado un profesional de la salud. Sigue usando el botón para llamar al personal de enfermería."
+            : "Student-made starter phrases. Not reviewed by a clinician yet. Keep using the nurse call button."))
+        // Both board languages are available independently of the UI language.
+        let spanishPack = HospitalBoard.phrases(for: "es")
+        precondition(spanishPack.first { $0.symbol == .notSure }?.text == "No sé.")
+        precondition(spanishPack.first { $0.symbol == .dontUnderstand }?.label == "No entiendo")
+        precondition(HospitalBoard.phrases(for: "en").first?.text == "Yes")
+        let setup = QuickSetup.Form(people: "el Dr. Ruiz", topics: "el ajedrez")
+        precondition(QuickSetup.suggestions(from: setup, language: "es").map(\.text) == [
+            "¿Puede llamar al Dr. Ruiz, por favor?", "Me gustaría ver al Dr. Ruiz.", "¿Podemos hablar del ajedrez?"
+        ])
+        precondition(QuickSetup.suggestions(from: .init(people: "Ana"), language: "en").map(\.label) == ["Call Ana", "See Ana"])
         precondition(AACVocabulary.coreWords.contains(spanish ? "yo" : "I"))
         precondition(AACVocabulary.coreWords.contains(spanish ? "sí" : "yes"))
         let vocabulary = Set(AACVocabulary.categories.flatMap(\.words))

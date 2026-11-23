@@ -45,7 +45,7 @@ run_suite() {
     sources+=("$src/$(basename "$file")")
   done
 
-  if ! swiftc -O ${SUITE_FLAGS[@]+"${SUITE_FLAGS[@]}"} "${sources[@]}" -o "$out" 2> "$WORK/$name.compile.log"; then
+  if ! swiftc -O -module-cache-path "$WORK/ModuleCache" ${SUITE_FLAGS[@]+"${SUITE_FLAGS[@]}"} "${sources[@]}" -o "$out" 2> "$WORK/$name.compile.log"; then
     echo "  FAIL  $name (did not compile)"
     sed 's/^/        /' "$WORK/$name.compile.log" | head -20
     fail=$((fail + 1))

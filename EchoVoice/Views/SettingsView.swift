@@ -480,6 +480,7 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint(String(localized: "Adds missing hospital phrases in the selected board language."))
+                HospitalPackNotice()
             }
         }
         .padding(18)

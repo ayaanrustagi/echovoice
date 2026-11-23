@@ -8,14 +8,14 @@ enum PhraseMood: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .happy: String(localized: "Happy", defaultValue: AppLanguage.isSpanish ? "Alegre" : "Happy")
-        case .annoyed: String(localized: "Annoyed", defaultValue: AppLanguage.isSpanish ? "Con molestia" : "Annoyed")
-        case .calm: String(localized: "Calm", defaultValue: AppLanguage.isSpanish ? "Con calma" : "Calm")
-        case .urgent: String(localized: "Urgent", defaultValue: AppLanguage.isSpanish ? "Urgente" : "Urgent")
+        case .happy: String(localized: "Happy")
+        case .annoyed: String(localized: "Annoyed")
+        case .calm: String(localized: "Calm")
+        case .urgent: String(localized: "Urgent")
         }
     }
 
     var playTitle: String {
-        String(localized: "Play take: %@", defaultValue: AppLanguage.isSpanish ? "Reproducir toma: \(title)" : "Play take: \(title)")
+        String(localized: "Play take: \(title)")
     }
 }

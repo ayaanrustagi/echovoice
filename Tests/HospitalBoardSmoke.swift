@@ -43,27 +43,62 @@ struct HospitalBoardSmoke {
         let personal = QuickSetup.suggestions(from: form, language: "en")
         precondition(personal.map(\.text) == [
             "Please call me O’Connor, Jr.",
-            "Please contact this person: Ana María.",
-            "Please contact this person: El Nombre.",
-            "Please contact this person: Dr. Smith.",
-            "I'd like to talk about this place: La Paz.",
-            "I'd like to talk about this: chess.",
-            "I'd like to talk about this: travel.",
-            "This helps me feel comfortable: a cool room."
+            "Can you call Ana María, please?",
+            "I'd like to see Ana María.",
+            "Can you call El Nombre, please?",
+            "I'd like to see El Nombre.",
+            "Can you call Dr. Smith, please?",
+            "I'd like to see Dr. Smith.",
+            "I'd like to talk about La Paz.",
+            "Can we talk about chess?",
+            "Can we talk about travel?",
+            "A cool room helps me feel better."
         ])
-        let spanishForm = QuickSetup.Form(name: "Álex", people: "El Nombre\nLuz",
-                                         places: "El Paso", topics: "ajedrez", comfort: "la luz tenue")
+        precondition(personal.map(\.symbol) == [
+            .personalName, .callPerson, .seePerson, .callPerson, .seePerson, .callPerson, .seePerson,
+            .personalPlace, .conversation, .conversation, .comfort
+        ])
+        precondition(personal.allSatisfy { $0.symbol.systemImage != nil && $0.label.count <= 24 })
+        precondition(personal[1].label != personal[2].label)
+        let spanishForm = QuickSetup.Form(name: "Álex", people: "el Dr. Ruiz\nLuz",
+                                         places: "El Paso\nel parque", topics: "el ajedrez?\nél", comfort: "la luz tenue")
         precondition(QuickSetup.suggestions(from: spanishForm, language: "es").map(\.text) == [
             "Por favor, llámeme Álex.",
-            "Por favor, póngase en contacto con esta persona: El Nombre.",
-            "Por favor, póngase en contacto con esta persona: Luz.",
-            "Me gustaría hablar de este lugar: El Paso.",
-            "Me gustaría hablar de esto: ajedrez.",
-            "Esto me ayuda a sentirme a gusto: la luz tenue."
+            "¿Puede llamar al Dr. Ruiz, por favor?",
+            "Me gustaría ver al Dr. Ruiz.",
+            "¿Puede llamar a Luz, por favor?",
+            "Me gustaría ver a Luz.",
+            "Me gustaría hablar de El Paso.",
+            "Me gustaría hablar del parque.",
+            "¿Podemos hablar del ajedrez?",
+            "¿Podemos hablar de él?",
+            "Esto me ayuda a sentirme mejor: la luz tenue."
         ])
         precondition(QuickSetup.suggestions(from: .init(name: String(repeating: "a", count: QuickSetup.maxEntryLength)), language: "en").count == 1)
         precondition(QuickSetup.suggestions(from: .init(name: " \n "), language: "es").isEmpty)
         precondition(QuickSetup.suggestions(from: .init(name: String(repeating: "a", count: QuickSetup.maxEntryLength + 1)), language: "en").isEmpty)
+
+        var review = QuickSetup.Review()
+        review.prepare(for: form, language: "en")
+        precondition(review.drafts.allSatisfy { !$0.included })
+        let id = review.drafts[0].id
+        review.drafts[0].label = "My name"
+        review.drafts[0].text = "Call me J.R."
+        review.drafts[0].included = true
+        review.prepare(for: form, language: "en")
+        precondition(review.drafts[0].id == id && review.drafts[0].included)
+        precondition(review.drafts[0].label == "My name" && review.drafts[0].text == "Call me J.R.")
+        review.prepare(for: .init(name: "Ana"), language: "en")
+        precondition(review.drafts.count == 1 && review.drafts[0].text == "Please call me Ana.")
+        precondition(!review.drafts[0].included)
+
+        let board = ["My first card", "NO!", "Another card", "Yes", "No", "I need suction.", "Personal addition"]
+        precondition(HospitalBoard.prioritized(board, for: "en", text: \.self) == [
+            "NO!", "Yes", "No", "I need suction.", "My first card", "Another card", "Personal addition"
+        ])
+        precondition(HospitalBoard.prioritized(["Yes", "Personal", " ¡Sí! "], for: "es", text: \.self) == [
+            " ¡Sí! ", "Yes", "Personal"
+        ])
         print("Hospital board and quick setup smoke tests passed")
     }
 }

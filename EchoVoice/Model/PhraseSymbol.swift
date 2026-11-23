@@ -7,6 +7,7 @@ enum PhraseSymbol: String, Codable, CaseIterable {
     case notSure, painWorse, pointToPain, breathing, suction, reposition
     case callNurse, callFamily, dryMouth, hot, nausea, dizzy, scared, rest
     case whatIsHappening, slowDown, dontUnderstand, sayAgain, thanks, cantSpeak
+    case personalName, callPerson, seePerson, personalPlace, conversation, comfort
 
     /// Legacy cases are drawn by PhraseGlyph.
     var systemImage: String? {
@@ -31,6 +32,12 @@ enum PhraseSymbol: String, Codable, CaseIterable {
         case .sayAgain: return "repeat"
         case .thanks: return "hand.thumbsup"
         case .cantSpeak: return "speaker.slash"
+        case .personalName: return "person.crop.rectangle"
+        case .callPerson: return "phone"
+        case .seePerson: return "person.2.fill"
+        case .personalPlace: return "mappin.circle"
+        case .conversation: return "bubble.left.and.bubble.right"
+        case .comfort: return "heart.circle"
         case .yes, .no, .water, .bathroom, .pain, .hungry, .cold, .blanket, .sitUp, .love, .tv, .music, .custom:
             return nil
         }

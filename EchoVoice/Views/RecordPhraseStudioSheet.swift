@@ -169,7 +169,7 @@ struct RecordPhraseStudioSheet: View {
                                 .background(Palette.lime, in: .rect(cornerRadius: 18))
                         }
                         if mood != nil {
-                            Button(String(localized: "Discard Take", defaultValue: AppLanguage.isSpanish ? "Descartar toma" : "Discard Take")) {
+                            Button(String(localized: "Discard Take")) {
                                 cleanUpDraft()
                                 errorMessage = nil
                             }
@@ -212,7 +212,7 @@ struct RecordPhraseStudioSheet: View {
                 Button(String(localized: "Delete Recording"), role: .destructive) {
                     stopPreview()
                     if !store.deleteTake(for: phrase, mood: selectedMood) {
-                        errorMessage = String(localized: "Couldn't delete the take.", defaultValue: AppLanguage.isSpanish ? "No se pudo eliminar la toma." : "Couldn't delete the take.")
+                        errorMessage = String(localized: "Couldn't delete the take.")
                     }
                     moodToDelete = nil
                 }
@@ -228,7 +228,7 @@ struct RecordPhraseStudioSheet: View {
     }
 
     private var recordingOptions: some View {
-        let defaultTitle = String(localized: "Default Recording", defaultValue: AppLanguage.isSpanish ? "Grabación predeterminada" : "Default Recording")
+        let defaultTitle = String(localized: "Default Recording")
         let title = mood?.title ?? defaultTitle
 
         return VStack(spacing: 6) {
@@ -243,7 +243,7 @@ struct RecordPhraseStudioSheet: View {
                     .foregroundStyle(Palette.controlAccent)
                     .frame(minHeight: 44)
             }
-            .accessibilityLabel(String(localized: "Recording Take", defaultValue: AppLanguage.isSpanish ? "Toma de grabación" : "Recording Take"))
+            .accessibilityLabel(String(localized: "Recording Take"))
             .accessibilityValue(title)
             .disabled(recordingRequest != nil || isRecording || recordedURL != nil)
 

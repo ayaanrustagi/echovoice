@@ -165,6 +165,12 @@ extension Phrase.Symbol {
         case .tv: return String(localized: "tv")
         case .music: return String(localized: "music")
         case .custom: return String(localized: "custom")
+        case .personalName: return String(localized: "Preferred Name")
+        case .callPerson: return String(localized: "Call Someone")
+        case .seePerson: return String(localized: "See Someone")
+        case .personalPlace: return String(localized: "Place")
+        case .conversation: return String(localized: "Conversation Topic")
+        case .comfort: return String(localized: "Comfort")
         default: return HospitalBoard.label(for: self, language: AppLanguage.code) ?? rawValue
         }
     }

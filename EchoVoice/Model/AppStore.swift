@@ -438,13 +438,13 @@ final class AppStore {
         return HospitalBoard.phrases(for: boardLanguage).contains { !existing.contains(BoardPhraseText.key($0.text)) }
     }
 
-    /// Append a reviewed batch in one save. A pending deletion still occupies
-    /// its place and counts as a duplicate until the undo window closes.
+    /// Save a reviewed batch, optionally moving the hospital phrases to the front.
+    /// A pending deletion still counts as a duplicate until the undo window closes.
     @discardableResult
-    func addPhrases(_ candidates: [Phrase]) -> Bool {
+    func addPhrases(_ candidates: [Phrase], hospitalFirstFor language: String? = nil) -> Bool {
         guard let context = modelContext else { return false }
         do {
-            let existing = try context.fetch(FetchDescriptor<Phrase>())
+            let existing = try context.fetch(FetchDescriptor<Phrase>(sortBy: [SortDescriptor(\Phrase.orderIndex)]))
             var texts = Set(existing.map { BoardPhraseText.key($0.text) })
             var ids = Set(existing.map(\.id))
             var nextIndex = (existing.map(\.orderIndex).max() ?? -1) + 1
@@ -459,9 +459,22 @@ final class AppStore {
                 context.insert(phrase)
                 additions.append(phrase)
             }
-            guard !additions.isEmpty else { return true }
+            let appended = existing + additions
+            let ordered = language.map { HospitalBoard.prioritized(appended, for: $0, text: \.text) } ?? appended
+            let reordered = ordered.map(\.id) != appended.map(\.id)
+            guard !additions.isEmpty || reordered else { return true }
+            if reordered {
+                for (index, phrase) in ordered.enumerated() {
+                    phrase.orderIndex = index
+                }
+            }
             try context.save()
-            phrases.append(contentsOf: additions)
+            if reordered {
+                let pendingID = pendingPhraseID
+                phrases = ordered.filter { $0.id != pendingID }
+            } else {
+                phrases.append(contentsOf: additions)
+            }
             return true
         } catch {
             context.rollback()
@@ -638,7 +651,7 @@ final class AppStore {
         if onDisk {
             let title = mood.title
             pendingDelete = PendingDelete(
-                message: String(localized: "Deleted take: %@", defaultValue: AppLanguage.isSpanish ? "Toma eliminada: \(title)" : "Deleted take: \(title)"),
+                message: String(localized: "Deleted take: \(title)"),
                 kind: .take(phrase, mood: mood, fileName: fileName)
             )
             scheduleCommit()

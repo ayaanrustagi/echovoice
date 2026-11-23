@@ -5,27 +5,18 @@ struct QuickSetupSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var form = QuickSetup.Form()
-    @State private var drafts: [Draft] = []
+    @State private var phraseReview = QuickSetup.Review()
     @State private var reviewing = false
     @State private var includeHospitalBoard = false
+    @State private var hospitalFirst = false
     @State private var showSaveError = false
 
     let language: String
 
-    private struct Draft: Identifiable {
-        let id = UUID()
-        var label: String
-        var text: String
-        var included = false
-
-        var canAdd: Bool {
-            !label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !BoardPhraseText.key(text).isEmpty
-        }
-    }
-
     private var canSave: Bool {
-        let selected = drafts.filter(\.included)
-        return (includeHospitalBoard || !selected.isEmpty) && selected.allSatisfy(\.canAdd)
+        let selected = phraseReview.drafts.filter(\.included)
+        let hasHospitalChanges = includeHospitalBoard && (hospitalFirst || store.hasMissingHospitalPhrases)
+        return (hasHospitalChanges || !selected.isEmpty) && selected.allSatisfy(\.canAdd)
     }
 
     var body: some View {
@@ -75,9 +66,7 @@ struct QuickSetupSheet: View {
             field(String(localized: "What helps you feel comfortable?"), value: $form.comfort, multiline: true)
 
             actionButton(String(localized: "Review phrases")) {
-                drafts = QuickSetup.suggestions(from: form, language: language).map {
-                    Draft(label: $0.label, text: $0.text)
-                }
+                phraseReview.prepare(for: form, language: language)
                 reviewing = true
             }
         }
@@ -85,7 +74,7 @@ struct QuickSetupSheet: View {
 
     private var review: some View {
         VStack(alignment: .leading, spacing: 18) {
-            if drafts.isEmpty {
+            if phraseReview.drafts.isEmpty {
                 Text(String(localized: "There are no personal phrases to review. Go back to enter a few details."))
                     .font(EchoFont.body(15))
                     .foregroundStyle(Palette.secondaryText)
@@ -94,7 +83,7 @@ struct QuickSetupSheet: View {
                     .font(EchoFont.body(15))
                     .foregroundStyle(Palette.secondaryText)
 
-                ForEach($drafts) { $draft in
+                ForEach($phraseReview.drafts) { $draft in
                     VStack(alignment: .leading, spacing: 12) {
                         Toggle(isOn: $draft.included) {
                             Text(draft.label.isEmpty ? String(localized: "Include phrase") : draft.label)
@@ -110,13 +99,23 @@ struct QuickSetupSheet: View {
                 }
             }
 
-            if store.hasMissingHospitalPhrases {
+            VStack(alignment: .leading, spacing: 8) {
                 Toggle(isOn: $includeHospitalBoard) {
                     Text(String(localized: "Include hospital phrases"))
                         .font(EchoFont.body(16, weight: .bold))
                 }
                 .tint(Palette.controlAccent)
                 .frame(minHeight: 44)
+                HospitalPackNotice()
+
+                if includeHospitalBoard {
+                    Toggle(isOn: $hospitalFirst) {
+                        Text(String(localized: "Put hospital phrases first"))
+                            .font(EchoFont.body(16, weight: .bold))
+                    }
+                    .tint(Palette.controlAccent)
+                    .frame(minHeight: 44)
+                }
             }
 
             actionButton(String(localized: "Add to board"), enabled: canSave, action: save)
@@ -157,19 +156,30 @@ struct QuickSetupSheet: View {
     }
 
     private func save() {
-        var phrases = drafts.filter(\.included).map {
+        var phrases = phraseReview.drafts.filter(\.included).map {
             Phrase(
+                text: $0.text.trimmingCharacters(in: .whitespacesAndNewlines),
                 label: $0.label.trimmingCharacters(in: .whitespacesAndNewlines),
-                text: $0.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                symbol: $0.symbol,
+                tint: .lime
             )
         }
         if includeHospitalBoard {
             phrases += Phrase.hospitalPhrases(for: language)
         }
-        if store.addPhrases(phrases) {
+        if store.addPhrases(phrases, hospitalFirstFor: includeHospitalBoard && hospitalFirst ? language : nil) {
             dismiss()
         } else {
             showSaveError = true
         }
+    }
+}
+
+struct HospitalPackNotice: View {
+    var body: some View {
+        Text(String(localized: "Student-made starter phrases. Not reviewed by a clinician yet. Keep using the nurse call button."))
+            .font(EchoFont.body(15))
+            .foregroundStyle(Palette.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

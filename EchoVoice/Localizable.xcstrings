@@ -290,6 +290,23 @@
         }
       }
     },
+    "%@ helps me feel better.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ helps me feel better."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto me ayuda a sentirme mejor: %@."
+          }
+        }
+      }
+    },
     "%@ of %@ check-ins to start your personal baseline": {
       "extractionState": "manual",
       "localizations": {
@@ -1004,6 +1021,23 @@
         }
       }
     },
+    "Add hospital phrases": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add hospital phrases"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir frases para el hospital"
+          }
+        }
+      }
+    },
     "Add sample readings": {
       "extractionState": "manual",
       "localizations": {
@@ -1038,6 +1072,23 @@
         }
       }
     },
+    "Add to board": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to board"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir al tablero"
+          }
+        }
+      }
+    },
     "Add your first phrase": {
       "extractionState": "manual",
       "localizations": {
@@ -1068,6 +1119,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dirección"
+          }
+        }
+      }
+    },
+    "Adds missing hospital phrases in the selected board language.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds missing hospital phrases in the selected board language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade las frases para el hospital que faltan, en el idioma del tablero."
           }
         }
       }
@@ -1255,6 +1323,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Análisis en %@ ms en este dispositivo"
+          }
+        }
+      }
+    },
+    "Annoyed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annoyed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con molestia"
           }
         }
       }
@@ -1531,6 +1616,23 @@
         }
       }
     },
+    "Bathroom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bathroom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baño"
+          }
+        }
+      }
+    },
     "Blink five times quickly, then close your eyes and hold for 2 seconds. Or rest on the red HELP button: it needs a longer look than other buttons, so it is not chosen by accident.": {
       "extractionState": "manual",
       "localizations": {
@@ -1735,6 +1837,23 @@
         }
       }
     },
+    "Button label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button label"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiqueta del botón"
+          }
+        }
+      }
+    },
     "COLOR": {
       "extractionState": "manual",
       "localizations": {
@@ -1803,6 +1922,57 @@
         }
       }
     },
+    "Call Someone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call Someone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a alguien"
+          }
+        }
+      }
+    },
+    "Call my family": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call my family"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a mi familia"
+          }
+        }
+      }
+    },
+    "Call my nurse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call my nurse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a enfermería"
+          }
+        }
+      }
+    },
     "Calling for HELP": {
       "extractionState": "manual",
       "localizations": {
@@ -1854,6 +2024,23 @@
         }
       }
     },
+    "Calm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con calma"
+          }
+        }
+      }
+    },
     "Camera Access Granted": {
       "extractionState": "manual",
       "localizations": {
@@ -1888,6 +2075,40 @@
         }
       }
     },
+    "Can we talk about %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can we talk about %@?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Podemos hablar %@?"
+          }
+        }
+      }
+    },
+    "Can you call %@, please?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can you call %@, please?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Puede llamar %@, por favor?"
+          }
+        }
+      }
+    },
     "Can't see your face. Move back into the camera's view.": {
       "extractionState": "manual",
       "localizations": {
@@ -1901,6 +2122,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ve tu cara. Vuelve a colocarte frente a la cámara."
+          }
+        }
+      }
+    },
+    "Can't speak": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't speak"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puedo hablar"
           }
         }
       }
@@ -2296,6 +2534,23 @@
         }
       }
     },
+    "Cold": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cold"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frío"
+          }
+        }
+      }
+    },
     "Color %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2483,6 +2738,23 @@
         }
       }
     },
+    "Conversation Topic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation Topic"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema de conversación"
+          }
+        }
+      }
+    },
     "Conversation Workspace": {
       "extractionState": "manual",
       "localizations": {
@@ -2551,6 +2823,23 @@
         }
       }
     },
+    "Could you say that again, please?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could you say that again, please?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Podría repetirlo, por favor?"
+          }
+        }
+      }
+    },
     "Couldn't Add Phrase": {
       "extractionState": "manual",
       "localizations": {
@@ -2564,6 +2853,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo agregar la frase"
+          }
+        }
+      }
+    },
+    "Couldn't Add Phrases": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't Add Phrases"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron añadir las frases"
           }
         }
       }
@@ -2598,6 +2904,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo conectar con esa etiqueta. Intenta de nuevo."
+          }
+        }
+      }
+    },
+    "Couldn't delete the take.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete the take."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo eliminar la toma."
           }
         }
       }
@@ -3078,6 +3401,23 @@
         }
       }
     },
+    "Default Recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default Recording"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación predeterminada"
+          }
+        }
+      }
+    },
     "Delete %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3163,6 +3503,23 @@
         }
       }
     },
+    "Deleted take: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted take: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma eliminada: %@"
+          }
+        }
+      }
+    },
     "Deleted the recording of “%@”": {
       "extractionState": "manual",
       "localizations": {
@@ -3231,6 +3588,23 @@
         }
       }
     },
+    "Discard Take": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard Take"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar toma"
+          }
+        }
+      }
+    },
     "Distance from usual": {
       "extractionState": "manual",
       "localizations": {
@@ -3261,6 +3635,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Distorsión (muy fuerte)"
+          }
+        }
+      }
+    },
+    "Dizzy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dizzy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mareo"
           }
         }
       }
@@ -3346,6 +3737,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Borrador: %@"
+          }
+        }
+      }
+    },
+    "Dry mouth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dry mouth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boca seca"
           }
         }
       }
@@ -3635,6 +4043,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Editar información personal"
+          }
+        }
+      }
+    },
+    "Edit and check each personal phrase you want on the board.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit and check each personal phrase you want on the board."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edita y marca cada frase personal que quieras añadir al tablero."
           }
         }
       }
@@ -4200,6 +4625,23 @@
         }
       }
     },
+    "Fill in any details you want to use for personal phrases. Enter one item per line, up to three per field. Entries over 100 characters are skipped.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in any details you want to use for personal phrases. Enter one item per line, up to three per field. Entries over 100 characters are skipped."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe los detalles que quieras usar en tus frases personales. Escribe uno por línea, hasta tres por campo. Se omiten las entradas de más de 100 caracteres."
+          }
+        }
+      }
+    },
     "Food & Drinks": {
       "extractionState": "manual",
       "localizations": {
@@ -4451,6 +4893,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estado del control sin manos"
+          }
+        }
+      }
+    },
+    "Happy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alegre"
           }
         }
       }
@@ -4897,6 +5356,23 @@
         }
       }
     },
+    "Hot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calor"
+          }
+        }
+      }
+    },
     "How hands-free works": {
       "extractionState": "manual",
       "localizations": {
@@ -4999,6 +5475,40 @@
         }
       }
     },
+    "I am in pain, please help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I am in pain, please help"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengo dolor, ayúdame por favor"
+          }
+        }
+      }
+    },
+    "I can't speak, but I understand you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I can't speak, but I understand you."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puedo hablar, pero le entiendo."
+          }
+        }
+      }
+    },
     "I don't know": {
       "extractionState": "manual",
       "localizations": {
@@ -5050,6 +5560,23 @@
         }
       }
     },
+    "I don't understand.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't understand."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No entiendo."
+          }
+        }
+      }
+    },
     "I don't want this": {
       "extractionState": "manual",
       "localizations": {
@@ -5063,6 +5590,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "no quiero esto"
+          }
+        }
+      }
+    },
+    "I feel dizzy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I feel dizzy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siento mareo."
+          }
+        }
+      }
+    },
+    "I feel nauseated.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I feel nauseated."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengo náuseas."
           }
         }
       }
@@ -5220,6 +5781,57 @@
         }
       }
     },
+    "I need suction.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I need suction."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesito aspiración de secreciones."
+          }
+        }
+      }
+    },
+    "I need to rest.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I need to rest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesito descansar."
+          }
+        }
+      }
+    },
+    "I need to use the bathroom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I need to use the bathroom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesito ir al baño"
+          }
+        }
+      }
+    },
     "I understand": {
       "extractionState": "manual",
       "localizations": {
@@ -5322,6 +5934,74 @@
         }
       }
     },
+    "I'd like some water, please": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'd like some water, please"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quisiera un poco de agua, por favor"
+          }
+        }
+      }
+    },
+    "I'd like to point to where it hurts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'd like to point to where it hurts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiero señalar dónde me duele."
+          }
+        }
+      }
+    },
+    "I'd like to see %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'd like to see %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me gustaría ver %@"
+          }
+        }
+      }
+    },
+    "I'd like to talk about %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'd like to talk about %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me gustaría hablar %@"
+          }
+        }
+      }
+    },
     "I'm Okay": {
       "extractionState": "manual",
       "localizations": {
@@ -5352,6 +6032,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estoy bien: guardado en este dispositivo"
+          }
+        }
+      }
+    },
+    "I'm feeling cold": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm feeling cold"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengo frío"
+          }
+        }
+      }
+    },
+    "I'm feeling hot.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm feeling hot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengo calor."
+          }
+        }
+      }
+    },
+    "I'm having trouble breathing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm having trouble breathing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me cuesta respirar."
           }
         }
       }
@@ -5420,6 +6151,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estoy bien."
+          }
+        }
+      }
+    },
+    "I'm scared.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm scared."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengo miedo."
           }
         }
       }
@@ -5590,6 +6338,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "En Configuración, activa Control sin manos y elige Movimiento de cabeza. Permite usar la cámara cuando se te pida."
+          }
+        }
+      }
+    },
+    "Include hospital phrases": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include hospital phrases"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluir frases para el hospital"
+          }
+        }
+      }
+    },
+    "Include phrase": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include phrase"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluir frase"
+          }
+        }
+      }
+    },
+    "Interests and topics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interests and topics"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intereses y temas de conversación"
           }
         }
       }
@@ -7039,6 +7838,23 @@
         }
       }
     },
+    "My mouth is dry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My mouth is dry."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengo la boca seca."
+          }
+        }
+      }
+    },
     "My name is": {
       "extractionState": "manual",
       "localizations": {
@@ -7171,6 +7987,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre y teléfono"
+          }
+        }
+      }
+    },
+    "Nausea": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nausea"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Náuseas"
           }
         }
       }
@@ -7566,6 +8399,23 @@
         }
       }
     },
+    "Not sure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sure"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sé"
+          }
+        }
+      }
+    },
     "Nothing spoken recently": {
       "extractionState": "manual",
       "localizations": {
@@ -7855,6 +8705,40 @@
         }
       }
     },
+    "Pain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pain"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolor"
+          }
+        }
+      }
+    },
+    "Pain is worse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pain is worse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más dolor"
+          }
+        }
+      }
+    },
     "Partner view": {
       "extractionState": "manual",
       "localizations": {
@@ -8004,6 +8888,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Personas y familia"
+          }
+        }
+      }
+    },
+    "People to contact": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People to contact"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personas con quienes comunicarte"
           }
         }
       }
@@ -8365,6 +9266,23 @@
         }
       }
     },
+    "Place": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugar"
+          }
+        }
+      }
+    },
     "Places & Travel": {
       "extractionState": "manual",
       "localizations": {
@@ -8378,6 +9296,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lugares y viajes"
+          }
+        }
+      }
+    },
+    "Places to talk about": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Places to talk about"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugares de los que quieras hablar"
           }
         }
       }
@@ -8416,6 +9351,74 @@
         }
       }
     },
+    "Play take: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play take: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir toma: %@"
+          }
+        }
+      }
+    },
+    "Please call me %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please call me %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por favor, llámeme %@"
+          }
+        }
+      }
+    },
+    "Please call my family.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please call my family."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por favor, llame a mi familia."
+          }
+        }
+      }
+    },
+    "Please call my nurse.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please call my nurse."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por favor, llame a enfermería."
+          }
+        }
+      }
+    },
     "Please check my position.": {
       "extractionState": "manual",
       "localizations": {
@@ -8446,6 +9449,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Explícame eso otra vez, por favor."
+          }
+        }
+      }
+    },
+    "Please help me change positions.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please help me change positions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por favor, ayúdeme a cambiar de posición."
           }
         }
       }
@@ -8501,6 +9521,23 @@
         }
       }
     },
+    "Please speak more slowly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please speak more slowly."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por favor, hable más despacio."
+          }
+        }
+      }
+    },
     "Please stay with me.": {
       "extractionState": "manual",
       "localizations": {
@@ -8548,6 +9585,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apunta al cuadro verde"
+          }
+        }
+      }
+    },
+    "Point to pain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point to pain"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Señalar dolor"
           }
         }
       }
@@ -8650,6 +9704,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre de la posición"
+          }
+        }
+      }
+    },
+    "Preferred Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferred Name"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre preferido"
           }
         }
       }
@@ -8773,6 +9844,23 @@
         }
       }
     },
+    "Put hospital phrases first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put hospital phrases first"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poner primero las frases para el hospital"
+          }
+        }
+      }
+    },
     "Put the device where it will stay, at eye level if you can.": {
       "extractionState": "manual",
       "localizations": {
@@ -8837,6 +9925,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rápidas"
+          }
+        }
+      }
+    },
+    "Quick Setup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Setup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuración rápida"
           }
         }
       }
@@ -9164,6 +10269,23 @@
         }
       }
     },
+    "Recording Take": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording Take"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma de grabación"
+          }
+        }
+      }
+    },
     "Recording ready. Play it back, then save.": {
       "extractionState": "manual",
       "localizations": {
@@ -9368,6 +10490,23 @@
         }
       }
     },
+    "Reposition me": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reposition me"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar de posición"
+          }
+        }
+      }
+    },
     "Requires iOS 26 or later.": {
       "extractionState": "manual",
       "localizations": {
@@ -9398,6 +10537,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Borrar sugerencias aprendidas"
+          }
+        }
+      }
+    },
+    "Rest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descansar"
           }
         }
       }
@@ -9483,6 +10639,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continuar"
+          }
+        }
+      }
+    },
+    "Review Phrases": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review Phrases"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar frases"
+          }
+        }
+      }
+    },
+    "Review phrases": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review phrases"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar frases"
           }
         }
       }
@@ -9725,6 +10915,23 @@
         }
       }
     },
+    "Say it again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say it again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repita, por favor"
+          }
+        }
+      }
+    },
     "Say this clearly, close to the phone:": {
       "extractionState": "manual",
       "localizations": {
@@ -9793,6 +11000,23 @@
         }
       }
     },
+    "Scared": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scared"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miedo"
+          }
+        }
+      }
+    },
     "Scroll down": {
       "extractionState": "manual",
       "localizations": {
@@ -9823,6 +11047,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Subir"
+          }
+        }
+      }
+    },
+    "See %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver %@"
+          }
+        }
+      }
+    },
+    "See Someone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See Someone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver a alguien"
           }
         }
       }
@@ -10422,6 +11680,23 @@
         }
       }
     },
+    "Slow down": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow down"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más despacio"
+          }
+        }
+      }
+    },
     "Smart Suggestions": {
       "extractionState": "manual",
       "localizations": {
@@ -10813,6 +12088,23 @@
         }
       }
     },
+    "Spoken sentence": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spoken sentence"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frase que se dirá en voz alta"
+          }
+        }
+      }
+    },
     "Sports & Hobbies": {
       "extractionState": "manual",
       "localizations": {
@@ -11149,6 +12441,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deja de hablar y cierra esta pantalla"
+          }
+        }
+      }
+    },
+    "Student-made starter phrases. Not reviewed by a clinician yet. Keep using the nurse call button.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Student-made starter phrases. Not reviewed by a clinician yet. Keep using the nurse call button."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frases iniciales creadas por estudiantes. Aún no las ha revisado un profesional de la salud. Sigue usando el botón para llamar al personal de enfermería."
+          }
+        }
+      }
+    },
+    "Suction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suction"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspiración"
           }
         }
       }
@@ -11527,6 +12853,23 @@
         }
       }
     },
+    "Thank you": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias"
+          }
+        }
+      }
+    },
     "Thank you.": {
       "extractionState": "manual",
       "localizations": {
@@ -11833,6 +13176,23 @@
         }
       }
     },
+    "The pain is getting worse.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pain is getting worse."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dolor está empeorando."
+          }
+        }
+      }
+    },
     "Then EchoVoice checks that the cursor goes where you look.": {
       "extractionState": "manual",
       "localizations": {
@@ -11846,6 +13206,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Después, EchoVoice revisará que el cursor siga tu mirada."
+          }
+        }
+      }
+    },
+    "There are no personal phrases to review. Go back to enter a few details.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no personal phrases to review. Go back to enter a few details."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay frases personales para revisar. Vuelve atrás para añadir algunos detalles."
           }
         }
       }
@@ -12224,6 +13601,23 @@
         }
       }
     },
+    "Trouble breathing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouble breathing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me cuesta respirar"
+          }
+        }
+      }
+    },
     "Try again": {
       "extractionState": "manual",
       "localizations": {
@@ -12547,6 +13941,23 @@
         }
       }
     },
+    "Urgent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgente"
+          }
+        }
+      }
+    },
     "Use the arrow buttons at the bottom of the board.": {
       "extractionState": "manual",
       "localizations": {
@@ -12802,6 +14213,23 @@
         }
       }
     },
+    "Water": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agua"
+          }
+        }
+      }
+    },
     "Welcome to EchoVoice": {
       "extractionState": "manual",
       "localizations": {
@@ -12815,6 +14243,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Te damos la bienvenida a EchoVoice"
+          }
+        }
+      }
+    },
+    "What helps you feel comfortable?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What helps you feel comfortable?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué te ayuda a sentirte mejor?"
+          }
+        }
+      }
+    },
+    "What should we call you?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should we call you?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cómo quieres que te llamemos?"
+          }
+        }
+      }
+    },
+    "What's happening?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's happening?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué está pasando?"
           }
         }
       }
@@ -13325,6 +14804,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu frase no se guardó. Intenta de nuevo."
+          }
+        }
+      }
+    },
+    "Your phrases couldn't be saved. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your phrases couldn't be saved. Please try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron guardar tus frases. Inténtalo de nuevo."
           }
         }
       }
@@ -15590,6 +17086,40 @@
         }
       }
     },
+    "hospital.dontUnderstand.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't understand"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No entiendo"
+          }
+        }
+      }
+    },
+    "hospital.notSure.text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm not sure."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sé."
+          }
+        }
+      }
+    },
     "hot": {
       "extractionState": "manual",
       "localizations": {
@@ -17184,6 +18714,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "poner"
+          }
+        }
+      }
+    },
+    "quickSetup.callLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar %@"
           }
         }
       }
