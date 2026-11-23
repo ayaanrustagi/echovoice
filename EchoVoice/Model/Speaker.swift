@@ -207,27 +207,39 @@ final class Speaker: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelegat
         speakingText = phrase.text
 
         // 1. Play banked recording in real voice if available on disk
-        if let audioFileName = phrase.audioFileName {
-            let audioURL = AudioFileManager.getURL(for: audioFileName)
-            if FileManager.default.fileExists(atPath: audioURL.path) {
-                do {
-                    let player = try AVAudioPlayer(contentsOf: audioURL)
-                    player.delegate = self
-                    player.volume = volume
-                    if player.play() {
-                        audioPlayer = player
-                        return
-                    }
-                } catch {
-                    // Fall back to TTS if audio file fails to load
-                }
-            }
+        if let audioFileName = phrase.audioFileName,
+           let player = recordingPlayer(fileName: audioFileName, volume: volume),
+           player.play() {
+            audioPlayer = player
+            return
         }
 
         preparePlaybackSession()
         let utterance = makeUtterance(phrase.text, rate: rate, volume: volume)
         activeSynthUtterance = utterance
         synthesizer.speak(utterance)
+    }
+
+    /// A selected take has a specific delivery. If it cannot play, leave the
+    /// choice to the communicator instead of substituting a different voice.
+    func playTake(of phrase: Phrase, fileName: String, volume: Float) -> Bool {
+        guard let player = recordingPlayer(fileName: fileName, volume: effectiveVolume(volume)) else { return false }
+        stopSpeaking()
+        preparePlaybackSession()
+        guard player.play() else { return false }
+        audioPlayer = player
+        speakingPhraseID = phrase.id
+        speakingText = phrase.text
+        isSpeaking = true
+        return true
+    }
+
+    private func recordingPlayer(fileName: String, volume: Float) -> AVAudioPlayer? {
+        let url = AudioFileManager.getURL(for: fileName)
+        guard let player = try? AVAudioPlayer(contentsOf: url) else { return nil }
+        player.delegate = self
+        player.volume = volume
+        return player
     }
 
     func speakRawText(_ text: String, rate: Float = 0.9, volume: Float = 1.0) {

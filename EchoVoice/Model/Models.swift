@@ -265,6 +265,8 @@ final class Recording: Identifiable {
     var audioFileName: String
     var createdAt: Date
     var durationSec: Double
+    // Older Recording rows, if present, are independent of mood takes.
+    var moodRaw: String = ""
 
     init(
         id: UUID = UUID(),

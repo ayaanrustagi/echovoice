@@ -36,7 +36,7 @@ enum AudioFileManager {
     }
 
     // A deleted recording is renamed aside rather than removed, so Undo can put
-    // it back. Anything still set aside at launch missed its window and is erased.
+    // it back. On launch, recover any file whose database deletion never saved.
 
     private static let pendingSuffix = ".pending-delete"
 
@@ -56,10 +56,15 @@ enum AudioFileManager {
         try? FileManager.default.removeItem(at: getURL(for: fileName + pendingSuffix))
     }
 
-    static func purgePendingDeletes() {
+    static func purgePendingDeletes(preserving referencedFileNames: Set<String>) {
         let files = (try? FileManager.default.contentsOfDirectory(atPath: recordingsDirectory.path)) ?? []
         for name in files where name.hasSuffix(pendingSuffix) {
-            try? FileManager.default.removeItem(at: recordingsDirectory.appendingPathComponent(name))
+            let fileName = String(name.dropLast(pendingSuffix.count))
+            if referencedFileNames.contains(fileName), !exists(fileName: fileName) {
+                _ = restorePendingDelete(fileName: fileName)
+            } else {
+                erasePendingDelete(fileName: fileName)
+            }
         }
     }
 
@@ -83,6 +88,16 @@ enum AudioFileManager {
         let id: String
         let mime: String
         let data: String  // base64-encoded audio
+    }
+
+    /// Kept outside `messages` so existing importers see only default audio.
+    struct ExportedTake: Codable {
+        let id: String
+        let moodRaw: String
+        let mime: String
+        let data: String
+
+        var message: ExportedMessage { .init(id: id, mime: mime, data: data) }
     }
 
     /// Phrase metadata. Ignored by the web importer, used by iOS to restore
@@ -123,15 +138,17 @@ enum AudioFileManager {
         let exported_at: String
         let messages: [ExportedMessage]
         let phrases: [ExportedPhrase]
+        let takes: [ExportedTake]?
 
-        init(version: Int, exported_at: String, messages: [ExportedMessage], phrases: [ExportedPhrase]) {
+        init(version: Int, exported_at: String, messages: [ExportedMessage], phrases: [ExportedPhrase], takes: [ExportedTake]? = nil) {
             self.version = version
             self.exported_at = exported_at
             self.messages = messages
             self.phrases = phrases
+            self.takes = takes
         }
 
-        private enum CodingKeys: String, CodingKey { case version, exported_at, messages, phrases }
+        private enum CodingKeys: String, CodingKey { case version, exported_at, messages, phrases, takes }
 
         init(from decoder: Decoder) throws {
             let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -139,6 +156,7 @@ enum AudioFileManager {
             exported_at = try values.decode(String.self, forKey: .exported_at)
             messages = try values.decode([ExportedMessage].self, forKey: .messages)
             phrases = try values.decode([ExportedPhrase].self, forKey: .phrases)
+            takes = try values.decodeIfPresent([ExportedTake].self, forKey: .takes)
         }
     }
 
@@ -162,18 +180,19 @@ enum AudioFileManager {
     /// Package all phrase metadata and available recordings into one shareable
     /// file. Unrecorded phrases are included deliberately: restoring a board
     /// must not silently erase the words a family prepared.
-    static func createExportPackage(phrases: [Phrase]) -> URL? {
+    static func createExportPackage(phrases: [Phrase], takeFileNames: [UUID: [PhraseMood: String]] = [:]) -> URL? {
         var messages: [ExportedMessage] = []
+        var takes: [ExportedTake] = []
         for phrase in phrases {
-            guard let fileName = phrase.audioFileName,
-                  exists(fileName: fileName),
-                  let audioData = try? Data(contentsOf: getURL(for: fileName))
-            else { continue }
-            messages.append(ExportedMessage(
-                id: phrase.id.uuidString,
-                mime: "audio/m4a",
-                data: audioData.base64EncodedString()
-            ))
+            if let fileName = phrase.audioFileName,
+               let audioData = try? Data(contentsOf: getURL(for: fileName)) {
+                messages.append(ExportedMessage(id: phrase.id.uuidString, mime: "audio/m4a", data: audioData.base64EncodedString()))
+            }
+            for mood in PhraseMood.allCases {
+                guard let fileName = takeFileNames[phrase.id]?[mood],
+                      let audioData = try? Data(contentsOf: getURL(for: fileName)) else { continue }
+                takes.append(ExportedTake(id: phrase.id.uuidString, moodRaw: mood.rawValue, mime: "audio/m4a", data: audioData.base64EncodedString()))
+            }
         }
 
         guard !phrases.isEmpty else { return nil }
@@ -193,7 +212,8 @@ enum AudioFileManager {
                     tint: p.tintRaw,
                     shortcut: p.shortcut.isEmpty ? nil : p.shortcut
                 )
-            }
+            },
+            takes: takes.isEmpty ? nil : takes
         )
 
         let encoder = JSONEncoder()

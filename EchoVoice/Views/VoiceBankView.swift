@@ -75,6 +75,11 @@ struct VoiceBankView: View {
             #endif
             .sheet(item: $recordingStudioPhrase) { phrase in
                 RecordPhraseStudioSheet(phrase: phrase)
+                    .onAppear {
+                        audioPlayer?.stop()
+                        playingPhraseID = nil
+                        speaker.stopSpeaking()
+                    }
             }
             .confirmationDialog(
                 String(localized: "Delete this recording?"),
@@ -465,7 +470,7 @@ struct VoiceBankView: View {
     }
 
     private func exportBank() {
-        guard let archive = AudioFileManager.createExportPackage(phrases: store.phrases) else {
+        guard let archive = store.exportBank() else {
             statusMessage = store.bankedCount == 0
                 ? String(localized: "Add at least one phrase before exporting.")
                 : String(localized: "Couldn't build the export file.")

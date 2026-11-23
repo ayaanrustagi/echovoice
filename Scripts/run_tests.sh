@@ -167,7 +167,17 @@ run_suite voice-keepsake \
 SUITE_FLAGS=(-D ECHOVOICE_TESTING)
 run_suite message-bank \
   "$TESTS/MessageBankSmoke.swift" \
-  "$MODEL/AudioFileManager.swift"
+  "$MODEL/AudioFileManager.swift" \
+  "$MODEL/PhraseMood.swift" \
+  "$MODEL/AppLanguage.swift"
+
+SUITE_FLAGS=(-D ECHOVOICE_TESTING -D ECHOVOICE_TAKES_TESTING)
+run_suite phrase-takes \
+  "$TESTS/PhraseTakesSmoke.swift" \
+  "$TESTS/MessageBankSmoke.swift" \
+  "$MODEL/AudioFileManager.swift" \
+  "$MODEL/PhraseMood.swift" \
+  "$MODEL/AppLanguage.swift"
 
 echo
 echo "$pass passed, $fail failed"
