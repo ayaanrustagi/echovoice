@@ -58,6 +58,26 @@ The tables exhaustively list catalog translations and the explicit Spanish start
 | ¿Puedes poner música? | Música |
 | Necesito ayuda. Por favor, ven. | HELP: repeated aloud until stopped |
 
+### Hospital phrases added after clinician feedback
+
+These follow the hospital pack's formal *usted* forms. "Tele", "Música" and "Comida" therefore differ from the informal starter-board cards for the same requests ("¿Puedes prender la tele?", "¿Puedes poner música?"); a Spanish board that has both shows both.
+
+| Spoken Spanish | Button label / purpose |
+| --- | --- |
+| Le entiendo. | Entiendo (replaces "No puedo hablar" in the pack; boards that already have that card keep it) |
+| Números | Números: says the label, then opens a 1-10 grid that speaks the number chosen |
+| Mi dolor es un 7 de 10. | Spoken when a number is chosen after "Dolor" (any number 1-10) |
+| Quiero dormir. | Dormir |
+| Tengo hambre | Comida |
+| Quisiera caminar. | Caminar |
+| Por favor, prenda la luz. | Prender la luz |
+| Por favor, apague la luz. | Apagar la luz |
+| ¿Puede prender la tele, por favor? | Prender la tele |
+| Por favor, apague la tele. | Apagar la tele |
+| ¿Puede poner música, por favor? | Música |
+
+Screen text for the 1-10 choice and the new board density: "¿Cuánto dolor?", "1 es poco. 10 es el peor.", "Más grande", "Menos botones y más grandes: unos 4 por página.", and the VoiceOver hints "Dice esta frase y luego muestra una escala de dolor del 1 al 10", "Dice esta frase y luego muestra los números del 1 al 10", "Dice este número en voz alta", "Cierra sin elegir un número".
+
 ### Localizable.xcstrings
 
 | English / source | Spanish |
@@ -1202,6 +1222,12 @@ The tables exhaustively list catalog translations and the explicit Spanish start
 | “%@” will go back to the computer voice. You can undo this for 10 seconds. | «%@» volverá a usar la voz sintética. Puedes deshacer esto durante 10 segundos. |
 | • %@ | • %@ |
 | ✓ Apple Personal Voice '%@' is active! | ¡La voz personal de Apple «%@» está activa! |
+| Wait | Espere |
+| Wait, please. | Espere, por favor. |
+| Be patient | Paciencia |
+| Please be patient with me. | Por favor, téngame paciencia. |
+| Didn't mean that | No quise decir eso |
+| I didn't mean to say that. | No quise decir eso. |
 
 ### InfoPlist.xcstrings
 

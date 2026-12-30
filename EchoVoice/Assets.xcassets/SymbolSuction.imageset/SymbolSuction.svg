@@ -1,0 +1,11 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+  <title>Mouth suction</title>
+  <g fill="#1F4D2B">
+    <path id="head" d="M92 962C65 962 53 947 59 921C67 888 90 868 128 849C150 784 166 718 161 674C72 611 29 520 29 397C29 211 151 65 326 62C483 59 595 158 617 299C620 320 626 333 642 349L689 394C711 415 706 440 681 449L635 464L637 492C637 505 627 514 613 514H518C493 514 477 533 477 558C477 583 493 603 518 603H606C619 603 628 613 626 627L614 690C607 740 579 767 532 770L448 767L443 849C474 869 491 896 495 927C498 949 484 962 462 962Z" />
+  </g>
+  <g fill="none" stroke="#1F4D2B" stroke-linecap="round" stroke-linejoin="round">
+    <path id="suction-wand" d="M537 558H619C680 558 726 583 769 626L823 680" stroke-width="44" />
+    <path id="tube" d="M823 680C886 740 905 795 921 867C931 911 945 941 971 953" stroke-width="44" />
+    <path id="handle" d="M788 644L842 698" stroke-width="76" />
+  </g>
+</svg>

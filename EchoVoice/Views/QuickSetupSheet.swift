@@ -9,6 +9,8 @@ struct QuickSetupSheet: View {
     @State private var reviewing = false
     @State private var includeHospitalBoard = false
     @State private var hospitalFirst = false
+    /// On by default, so page one holds only the four most urgent phrases.
+    @State private var usesBiggerButtons = true
     @State private var showSaveError = false
 
     let language: String
@@ -125,6 +127,15 @@ struct QuickSetupSheet: View {
                     }
                     .tint(Palette.controlAccent)
                     .frame(minHeight: 44)
+
+                    if hospitalFirst {
+                        Toggle(isOn: $usesBiggerButtons) {
+                            Text(String(localized: "Fewer, bigger buttons: about 4 on each page."))
+                                .font(EchoFont.body(16, weight: .bold))
+                        }
+                        .tint(Palette.controlAccent)
+                        .frame(minHeight: 44)
+                    }
                 }
             }
 
@@ -177,7 +188,9 @@ struct QuickSetupSheet: View {
         if includeHospitalBoard {
             phrases += Phrase.hospitalPhrases(for: language)
         }
-        if store.addPhrases(phrases, hospitalFirstFor: includeHospitalBoard && hospitalFirst ? language : nil) {
+        let putsHospitalFirst = includeHospitalBoard && hospitalFirst
+        if store.addPhrases(phrases, hospitalFirstFor: putsHospitalFirst ? language : nil) {
+            if putsHospitalFirst && usesBiggerButtons { store.boardDensity = "fewer" }
             dismiss()
         } else {
             showSaveError = true

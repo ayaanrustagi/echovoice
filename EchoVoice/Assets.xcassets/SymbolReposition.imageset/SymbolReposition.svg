@@ -1,0 +1,20 @@
+<svg viewBox="0 0 1024 1024" fill="#1F4D2B" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+  <title>Help me change position in bed</title>
+  <g id="turn-arrow">
+    <path d="M250 275C318 161 453 125 566 165C647 193 703 256 722 331" fill="none" stroke="#1F4D2B" stroke-width="78" stroke-linecap="round" />
+    <path d="M630 320L801 280Q834 272 820 304L753 428Q739 455 716 435L616 360Q590 338 630 320Z" />
+  </g>
+  <g id="patient">
+    <circle cx="224" cy="453" r="88" />
+    <path d="M316 479C324 418 372 382 422 398C474 415 497 443 554 443H612C640 443 663 454 684 475L748 539H815C858 539 886 565 886 602V617C886 637 873 650 852 650H632C608 650 590 635 575 616L531 560H434L406 650H311C287 650 274 630 282 607Z" />
+  </g>
+  <g id="hospital-bed" fill="none" stroke="#1F4D2B" stroke-width="76" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 465V807H956V513" />
+    <path d="M65 712H955" />
+    <path d="M180 810V911M831 810V911" />
+  </g>
+  <g id="bed-wheels">
+    <circle cx="180" cy="929" r="57" />
+    <circle cx="831" cy="929" r="57" />
+  </g>
+</svg>

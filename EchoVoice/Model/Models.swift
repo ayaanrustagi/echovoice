@@ -171,6 +171,8 @@ extension Phrase.Symbol {
         case .personalPlace: return String(localized: "Place")
         case .conversation: return String(localized: "Conversation Topic")
         case .comfort: return String(localized: "Comfort")
+        // No longer in the hospital pack, but still on boards saved with it.
+        case .cantSpeak: return String(localized: "Can't speak")
         default: return HospitalBoard.label(for: self, language: AppLanguage.code) ?? rawValue
         }
     }

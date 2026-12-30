@@ -26,7 +26,19 @@ struct SpanishLocalizationSmoke {
         let spanishPack = HospitalBoard.phrases(for: "es")
         precondition(spanishPack.first { $0.symbol == .notSure }?.text == "No sé.")
         precondition(spanishPack.first { $0.symbol == .dontUnderstand }?.label == "No entiendo")
-        precondition(HospitalBoard.phrases(for: "en").first?.text == "Yes")
+        precondition(HospitalBoard.phrases(for: "en").first?.text == "I'm having trouble breathing.")
+        // "I understand" is also a Build word ("entiendo"); the card has its own label.
+        precondition(spanishPack.first { $0.symbol == .understand }?.label == "Entiendo")
+        precondition(spanishPack.first { $0.symbol == .understand }?.text == "Le entiendo.")
+        precondition(spanishPack.first { $0.symbol == .tvOff }?.text == "Por favor, apague la tele.")
+        precondition(HospitalBoard.phrases(for: "en").first { $0.symbol == .understand }?.label == "I understand")
+        precondition(String(localized: "Bigger") == (spanish ? "Más grande" : "Bigger"))
+        precondition(String(localized: "Fewer, bigger buttons: about 4 on each page.") == (spanish
+            ? "Menos botones y más grandes: unos 4 por página." : "Fewer, bigger buttons: about 4 on each page."))
+        precondition(String(localized: "How much pain?") == (spanish ? "¿Cuánto dolor?" : "How much pain?"))
+        precondition(String(localized: "1 is a little. 10 is the worst.") == (spanish
+            ? "1 es poco. 10 es el peor." : "1 is a little. 10 is the worst."))
+        precondition(String(localized: "Numbers") == (spanish ? "Números" : "Numbers"))
         let setup = QuickSetup.Form(people: "el Dr. Ruiz", topics: "el ajedrez")
         precondition(QuickSetup.suggestions(from: setup, language: "es").map(\.text) == [
             "¿Puede llamar al Dr. Ruiz, por favor?", "Me gustaría ver al Dr. Ruiz.", "¿Podemos hablar del ajedrez?"

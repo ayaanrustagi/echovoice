@@ -25,6 +25,17 @@ enum BoardLayoutSmoke {
         precondition(BoardLayout.columnCount(width: 1334, minimum: 120, spacing: 8) == 10)
         precondition(BoardLayout.columnCount(width: 0, minimum: 180, spacing: 14) == 1)
         precondition(BoardLayout.columnCount(width: .infinity, minimum: 180, spacing: 14) == 1)
+        // "Fewer, bigger buttons": four choices a page on a phone, in two
+        // columns or, at accessibility text sizes, one. Other densities keep
+        // every row that fits.
+        precondition(2 * BoardLayout.maxPhraseRows(columns: 2, isWide: false, isHandsFree: false, fewer: true) == 4)
+        precondition(1 * BoardLayout.maxPhraseRows(columns: 1, isWide: false, isHandsFree: false, fewer: true) == 4)
+        precondition(BoardLayout.maxPhraseRows(columns: 2, isWide: false, isHandsFree: false, fewer: false) == 5)
+        precondition(BoardLayout.maxPhraseRows(columns: 3, isWide: false, isHandsFree: false, fewer: false) == 5)
+        precondition(BoardLayout.maxPhraseRows(columns: 2, isWide: false, isHandsFree: true, fewer: false) == 2)
+        precondition(BoardLayout.maxPhraseRows(columns: 2, isWide: false, isHandsFree: true, fewer: true) == 2)
+        precondition(BoardLayout.maxPhraseRows(columns: 4, isWide: true, isHandsFree: false, fewer: false) == 6)
+        precondition(BoardLayout.maxPhraseRows(columns: 3, isWide: true, isHandsFree: false, fewer: true) == 2)
         print("Adaptive board layout smoke tests passed")
     }
 }

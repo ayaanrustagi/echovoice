@@ -604,10 +604,18 @@ struct SettingsView: View {
                 get: { store.boardDensity },
                 set: { store.boardDensity = $0 }
             )) {
+                Text(String(localized: "Bigger")).tag("fewer")
                 Text(String(localized: "Comfortable")).tag("comfortable")
                 Text(String(localized: "Compact")).tag("compact")
             }
             .pickerStyle(.segmented)
+
+            if store.boardDensity == "fewer" {
+                Text(String(localized: "Fewer, bigger buttons: about 4 on each page."))
+                    .font(EchoFont.body(13))
+                    .foregroundStyle(Palette.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             Toggle(isOn: Binding(
                 get: { store.showSymbols },

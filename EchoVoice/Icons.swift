@@ -32,13 +32,51 @@ enum EchoIcon {
         }
     }
 
-    /// Lightning bolt (stroked) — Pain tile.
-    static func bolt() -> Path {
+    /// A plain drawn face (stroked): round outline, dot eyes, and a mouth that
+    /// bends from a smile at `distress` 0 to a deep frown at 1, with brows that
+    /// pinch in over the upper half. Drawn for this app — the Pain tile and the
+    /// 1-10 pain choice — and deliberately not a copy of any published scale.
+    static func face(distress: CGFloat) -> Path {
+        let t = min(max(distress, 0), 1)
+        return Path { p in
+            p.addEllipse(in: CGRect(x: 2, y: 2, width: 20, height: 20))
+            p.addEllipse(in: CGRect(x: 8.1, y: 9.6, width: 1, height: 1))
+            p.addEllipse(in: CGRect(x: 14.9, y: 9.6, width: 1, height: 1))
+            let mouthY = 14.2 + 3 * t
+            p.move(to: CGPoint(x: 7.6, y: mouthY))
+            p.addQuadCurve(to: CGPoint(x: 16.4, y: mouthY), control: CGPoint(x: 12, y: mouthY + 4.6 - 9.2 * t))
+            // Inner ends lift as the brows pinch: hurting, not angry.
+            let pinch = max(0, t - 0.45) / 0.55 * 2.2
+            if pinch > 0 {
+                p.move(to: CGPoint(x: 6.2, y: 7 + pinch / 2)); p.addLine(to: CGPoint(x: 10, y: 7 - pinch / 2))
+                p.move(to: CGPoint(x: 17.8, y: 7 + pinch / 2)); p.addLine(to: CGPoint(x: 14, y: 7 - pinch / 2))
+            }
+        }
+    }
+
+    /// Queasy face (stroked): the same outline with a wavy mouth — Nausea tile.
+    static func queasyFace() -> Path {
         Path { p in
-            p.move(to: CGPoint(x: 9, y: 3))
-            p.addLine(to: CGPoint(x: 11, y: 10))
-            p.addLine(to: CGPoint(x: 8, y: 12))
-            p.addLine(to: CGPoint(x: 14, y: 21))
+            p.addEllipse(in: CGRect(x: 2, y: 2, width: 20, height: 20))
+            p.addEllipse(in: CGRect(x: 8.1, y: 8.6, width: 1, height: 1))
+            p.addEllipse(in: CGRect(x: 14.9, y: 8.6, width: 1, height: 1))
+            p.move(to: CGPoint(x: 6.6, y: 15.4))
+            p.addQuadCurve(to: CGPoint(x: 10.2, y: 15.4), control: CGPoint(x: 8.4, y: 12.4))
+            p.addQuadCurve(to: CGPoint(x: 13.8, y: 15.4), control: CGPoint(x: 12, y: 18.4))
+            p.addQuadCurve(to: CGPoint(x: 17.4, y: 15.4), control: CGPoint(x: 15.6, y: 12.4))
+        }
+    }
+
+    /// Spiral (stroked) — Dizzy tile.
+    static func spiral() -> Path {
+        Path { p in
+            let turns = 2.4, steps = 72
+            for step in 0...steps {
+                let f = Double(step) / Double(steps)
+                let angle = f * turns * 2 * .pi
+                let point = CGPoint(x: 12 + 10 * f * cos(angle), y: 12 + 10 * f * sin(angle))
+                if step == 0 { p.move(to: point) } else { p.addLine(to: point) }
+            }
         }
     }
 
@@ -78,19 +116,6 @@ enum EchoIcon {
         Path { p in
             p.move(to: CGPoint(x: 6, y: 6)); p.addLine(to: CGPoint(x: 18, y: 18))
             p.move(to: CGPoint(x: 18, y: 6)); p.addLine(to: CGPoint(x: 6, y: 18))
-        }
-    }
-
-    /// Bowl with steam (stroked) — Hungry tile.
-    static func bowl() -> Path {
-        Path { p in
-            // Bowl: a half-round resting on a base line.
-            p.move(to: CGPoint(x: 3, y: 12))
-            p.addCurve(to: CGPoint(x: 21, y: 12), control1: CGPoint(x: 3, y: 20), control2: CGPoint(x: 21, y: 20))
-            p.closeSubpath()
-            // Steam
-            p.move(to: CGPoint(x: 9, y: 3)); p.addLine(to: CGPoint(x: 9, y: 7))
-            p.move(to: CGPoint(x: 15, y: 3)); p.addLine(to: CGPoint(x: 15, y: 7))
         }
     }
 
@@ -189,7 +214,15 @@ struct PhraseGlyph: View {
             case .bathroom:
                 VectorIconShape(rawPath: EchoIcon.figure()).fill(color)
             case .pain:
-                VectorIconShape(rawPath: EchoIcon.bolt()).stroke(color, style: StrokeStyle(lineWidth: 2.6, lineCap: .round, lineJoin: .round))
+                VectorIconShape(rawPath: EchoIcon.face(distress: 0.9)).stroke(color, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
+            case .nausea:
+                VectorIconShape(rawPath: EchoIcon.queasyFace()).stroke(color, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
+            case .dizzy:
+                VectorIconShape(rawPath: EchoIcon.spiral()).stroke(color, style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
+            case .reposition:
+                artwork("SymbolReposition")
+            case .suction:
+                artwork("SymbolSuction")
             case .love:
                 VectorIconShape(rawPath: EchoIcon.heart()).fill(color)
             case .tv:
@@ -200,8 +233,6 @@ struct PhraseGlyph: View {
                 VectorIconShape(rawPath: EchoIcon.check()).stroke(color, style: StrokeStyle(lineWidth: 2.8, lineCap: .round, lineJoin: .round))
             case .no:
                 VectorIconShape(rawPath: EchoIcon.xmark()).stroke(color, style: StrokeStyle(lineWidth: 2.8, lineCap: .round))
-            case .hungry:
-                VectorIconShape(rawPath: EchoIcon.bowl()).stroke(color, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
             case .blanket:
                 VectorIconShape(rawPath: EchoIcon.blanket()).stroke(color, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
             case .sitUp:
@@ -226,5 +257,16 @@ struct PhraseGlyph: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .frame(width: 22, height: 22)
+    }
+
+    /// Template artwork from the asset catalog, so it takes the tile's colour.
+    /// Drawn a little larger than the line icons: these show a whole scene.
+    private func artwork(_ name: String) -> some View {
+        Image(name)
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(color)
+            .scaleEffect(1.3)
+            .accessibilityHidden(true)
     }
 }

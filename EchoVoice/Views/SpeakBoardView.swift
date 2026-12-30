@@ -95,6 +95,9 @@ struct SpeakBoardView: View {
     @State private var showPartnerDisplay = false
     @State private var showPartnerListen = false
     @State private var helpAfterListen = false
+    /// The 1-10 choice opened by a Pain or Numbers card.
+    @State private var activeScale: HospitalBoard.Scale?
+    @State private var helpAfterScale = false
     @State private var showGazeSetup = false
     @State private var isOnScreen = false
     @FocusState private var typeFieldFocused: Bool
@@ -151,7 +154,28 @@ struct SpeakBoardView: View {
     private var isBoardCovered: Bool {
         showHandsFreeConversation || showAddPhrase || showAllSuggestions || showConversationWorkspace
             || showPersonalInfo || showPartnerDisplay || showPartnerListen || showSuggestionExplainer || showGazeSetup
-            || activeAlert != nil
+            || activeAlert != nil || activeScale != nil
+    }
+
+    /// "Fewer, bigger buttons": about four phrases a page on a phone. Hands-free
+    /// control already has its own larger layout.
+    private var isFewer: Bool { store.boardDensity == "fewer" && !isHandsFreeActive }
+
+    private var phraseRowLimit: Int {
+        BoardLayout.maxPhraseRows(columns: columnCount, isWide: isWide, isHandsFree: isHandsFreeActive, fewer: isFewer)
+    }
+
+    /// The least a "fewer" tile needs, from text size alone — not measured from
+    /// the tiles, which are stretched to the height this decides.
+    private var fewerMinimumTileHeight: CGFloat { columnCount == 1 ? rowMinHeight + 24 : 120 }
+
+    /// On a phone the few tiles share the whole board between them.
+    private var fewerTileHeight: CGFloat? {
+        guard isFewer, !isWide, quickGridViewportHeight > 0 else { return nil }
+        let available = quickGridViewportHeight - 8
+        let fitting = Int((available + gridSpacing) / (fewerMinimumTileHeight + gridSpacing))
+        let rows = CGFloat(min(phraseRowLimit, max(1, fitting)))
+        return max(fewerMinimumTileHeight, (available - gridSpacing * (rows - 1)) / rows - 1)
     }
 
     private var columnCount: Int {
@@ -186,7 +210,7 @@ struct SpeakBoardView: View {
     private var gridWidth: CGFloat { max(1, boardWidth - 32) }
 
     private var quickMinimumWidth: CGFloat {
-        if isHandsFreeActive { return handsFreeMinWidth }
+        if isHandsFreeActive || isFewer { return handsFreeMinWidth }
         return store.boardDensity == "compact" ? compactMinWidth : phraseMinWidth
     }
 
@@ -199,6 +223,7 @@ struct SpeakBoardView: View {
     }
 
     private var quickTileHeight: CGFloat {
+        if let fewerTileHeight { return fewerTileHeight }
         let estimatedHeight: CGFloat
         if columnCount == 1 {
             estimatedHeight = max(rowMinHeight + 24, 130)
@@ -228,6 +253,9 @@ struct SpeakBoardView: View {
         // Under hands-free control on a phone the chips would be the smallest
         // targets on screen, which is exactly what dwell selection misses.
         if isHandsFreeActive && !isWide { return false }
+        // "Fewer" is for someone four choices is enough for; a row of small
+        // chips above them is the clutter it was chosen to remove.
+        if isFewer && !isWide { return false }
         guard !isWide, quickBoardHeight > 0 else { return true }
         // Assume page controls are shown: whether they are depends on the
         // page size, which depends on this decision.
@@ -243,7 +271,7 @@ struct SpeakBoardView: View {
         // three-row cap left a blank band a row or two high on taller iPhones.
         // Hands-free targets stay on two rows so gaze drift never turns a
         // phrase into a small target.
-        return columnCount * min(rows, isWide ? 6 : (isHandsFreeActive ? 2 : 5))
+        return columnCount * min(rows, phraseRowLimit)
     }
 
     private var quickPageCount: Int {
@@ -592,6 +620,18 @@ struct SpeakBoardView: View {
                 PartnerListenView {
                     helpAfterListen = true
                     showPartnerListen = false
+                }
+            }
+            .fullScreenCover(item: $activeScale, onDismiss: {
+                eyeGaze.resetDwell()
+                if helpAfterScale {
+                    helpAfterScale = false
+                    triggerHelp()
+                }
+            }) { scale in
+                NumberScaleView(scale: scale) {
+                    helpAfterScale = true
+                    activeScale = nil
                 }
             }
             .fullScreenCover(isPresented: $showGazeSetup, onDismiss: { eyeGaze.resetDwell() }) {
@@ -1135,6 +1175,13 @@ struct SpeakBoardView: View {
     }
 
     private func speakAndLearn(_ phrase: Phrase) {
+        // Pain and Numbers speak like any other card, then offer 1-10. Opened
+        // even when the card is still speaking, so the choice can be reached
+        // again after closing it.
+        if let scale = HospitalBoard.scale(for: phrase.symbol) {
+            showAllSuggestions = false
+            activeScale = scale
+        }
         guard speaker.speakingPhraseID != phrase.id else { return }
         store.recordPhraseUse(phrase)
         store.rememberSpokenMessage(phrase.text)
@@ -1712,8 +1759,10 @@ struct SpeakBoardView: View {
         let isCompact = store.boardDensity == "compact" && !dynamicTypeSize.isAccessibilitySize
         let showSymbol = store.showSymbols
         let cornerRadius: CGFloat = isCompact ? 15 : 28
-        let iconSize: CGFloat = isCompact ? 30 : ((!isWide && !isHandsFreeActive) ? 44 : 56)
-        let glyphSize: CGFloat = isCompact ? 17 : ((!isWide && !isHandsFreeActive) ? 22 : 28)
+        let fewerHeight = fewerTileHeight
+        let usesLargeIcon = isWide || isHandsFreeActive || fewerHeight != nil
+        let iconSize: CGFloat = isCompact ? 30 : (usesLargeIcon ? 56 : 44)
+        let glyphSize: CGFloat = isCompact ? 17 : (usesLargeIcon ? 28 : 22)
         // Keep phone targets large while reserving whole rows above pagination.
         // Accessibility sizes use larger cards and fewer phrases per page.
         // Under hands-free control the tile has to be tall enough to hold a
@@ -1758,7 +1807,7 @@ struct SpeakBoardView: View {
                     }
                 }
                 Text(phrase.label)
-                    .font(EchoFont.display(isCompact ? (isWide ? 16 : 15) : (isWide ? 25 : 20), weight: .bold))
+                    .font(EchoFont.display(isCompact ? (isWide ? 16 : 15) : (isWide ? 25 : (fewerHeight != nil ? 24 : 20)), weight: .bold))
                     .foregroundStyle(phrase.tint.foreground)
                     .multilineTextAlignment(isRow ? .leading : .center)
                     // Shrink slightly rather than break a word across lines — a
@@ -1771,7 +1820,8 @@ struct SpeakBoardView: View {
             // Taller tiles on iPad: the extra height fills a screen that would
             // otherwise sit half empty, and makes each target bigger for someone
             // reaching for a mounted device.
-            .frame(maxWidth: .infinity, minHeight: isCompact ? (isWide ? 56 : 78) : (isRow ? rowMinHeight : standardTileMinHeight))
+            .frame(maxWidth: .infinity, minHeight: fewerHeight.map { $0 - 2 * (isRow ? 12 : standardVerticalPadding) }
+                ?? (isCompact ? (isWide ? 56 : 78) : (isRow ? rowMinHeight : standardTileMinHeight)))
             .padding(.horizontal, isCompact ? 5 : (isRow ? 18 : 12))
             .padding(.vertical, isCompact ? 5 : (isRow ? 12 : standardVerticalPadding))
             .background(
@@ -1854,7 +1904,7 @@ struct SpeakBoardView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(phrase.text + (phrase.hasRecording ? String(localized: ", recorded in your own voice") : ""))
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint(String(localized: "Speaks this phrase aloud"))
+        .accessibilityHint(spokenHint(for: phrase))
         .accessibilityInputLabels([phrase.label, phrase.text])
         // VoiceOver and Switch Control activations are deliberate: skip the tap
         // filter and the hold requirement, which exist for unsteady touches.
@@ -1863,6 +1913,14 @@ struct SpeakBoardView: View {
             if !store.lockedToBoard { store.deletePhrase(phrase) }
         }
         .accessibilityActions { takeActions(for: phrase) }
+    }
+
+    private func spokenHint(for phrase: Phrase) -> String {
+        switch HospitalBoard.scale(for: phrase.symbol) {
+        case .pain: return String(localized: "Speaks this phrase, then shows a 1 to 10 pain scale")
+        case .numbers: return String(localized: "Speaks this phrase, then shows numbers 1 to 10")
+        case nil: return String(localized: "Speaks this phrase aloud")
+        }
     }
 
     private func phraseGradient(for phrase: Phrase) -> LinearGradient {
@@ -1933,6 +1991,9 @@ struct SpeakBoardView: View {
         if showHandsFreeConversation {
             helpAfterConversation = true
             showHandsFreeConversation = false
+        } else if activeScale != nil {
+            helpAfterScale = true
+            activeScale = nil
         } else {
             triggerHelp()
         }
@@ -2493,7 +2554,7 @@ struct EqualizerWaveformView: View {
     }
 }
 
-private extension View {
+extension View {
     /// Speaks after a deliberate hold. Attached only when the mode is on, so it
     /// can't slow down scrolling or taps for everyone else.
     func holdToSpeak(enabled: Bool, perform action: @escaping () -> Void) -> some View {

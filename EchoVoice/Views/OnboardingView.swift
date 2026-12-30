@@ -511,6 +511,7 @@ struct OnboardingView: View {
             get: { store.boardDensity },
             set: { store.boardDensity = $0 }
         )) {
+            Text(String(localized: "Bigger")).tag("fewer")
             Text(String(localized: "Comfortable")).tag("comfortable")
             Text(String(localized: "Compact")).tag("compact")
         }
